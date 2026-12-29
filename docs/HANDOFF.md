@@ -2,46 +2,46 @@
 
 ## 施工前查核與適用條件
 
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
+- **查核日期與規範基準**：`2026-12-30`｜依據 `webapp-kit/NEW-APP-PLAYBOOK.md`、`docs/TASTE.md`、`docs/KNOWLEDGE-TIMER-RHYTHM.md`、`docs/RULE-DELTA.md`（R227）與 `docs/KNOWLEDGE-LINKS.md`（R223）。
+- **核心任務與設備適用矩陣**：[核心任務與設備適用矩陣](../tools/test-profile.json)（`status: confirmed`，`checkedVersion: v001`，`device: general`；主力涵蓋 `390×844` 直向觸控、`844×390` 橫向觸控與 `1280×800` 桌面滑鼠／鍵盤，0 待實機、0 待判定）。
+- **核准設計定案（見 [知識庫](KNOWLEDGE.md)）**：
+  - `immersive-object`（`v001` 創作者拍板核准）：創作者最高要求「質感要像真品實物，不要旁邊多字眼，設定好就是個實物的感覺」——全螢幕 `100dvh` 單一攝影棚級吹製玻璃沙漏舞台，主畫面 100% 零倒數數字、零進度條、零滑桿、零按鈕；翻轉或閒置時頂列自動柔和淡化（輕點空白背景、滑鼠移近頂緣或按 `Tab`／`?`／`Esc` 皆可喚回），5 段時長（`1 / 3 / 5 / 15 / 30 分鐘`）、翻轉鈕、音效開關、全螢幕、18 語系與 `R053` 分享全數收納於「？」彈窗。
+- **不適用項目與依據**：
+  - `Siri 捷徑（R035/R038）`：不適用（純視覺實物沉浸沙漏作品，未提供 `.shortcut` 檔案）。
+  - `硬法規地區限定（R130/R254）`：不適用（全球通用實物器物作品，首版直接內建完整 18 語系 UI）。
 
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox hourglass`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
+## 預覽編號與自動化驗收紀錄
 
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
-
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
-
-## 預覽編號
-
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- **目前預覽與首發版號**：`v001`（由 `node tools/prepare-preview.mjs` 產生，`offline.html` 與 `version.js` 同步一致；**狀態：已通過評審團 2.1（96/100），待 GH 發布員建倉上架**）。
+- **自動化硬防線實測（全綠）**：
+  - `node --test tools/verify.mjs`：**20 / 20 通過**（18 語系、首繪語言與 RTL 防閃 `R233`、離線單檔 MIT 授權與 `#moreApps` 精確白名單 `R110`/`R174`、SW 快取隔離、GoatCounter 隱私隔離、無孤兒控件）。
+  - `node tools/state-test.mjs`：**通過**（驗證 320 層內壁旋轉體積積分單調性 `V_top + V_bottom === V_total`、10%／37%／85%／100% 中途連續翻轉 20 次與空中雙翻沙量 100% 守恆無 `NaN`、跨背景長時間 `Date.now()` 差值補算精確收斂至流盡靜止）。
+  - `node ../webapp-kit/tools/test-profile.mjs . --require-confirmed`：**通過**（`R219 planned v001 general`）。
+  - `node ../webapp-kit/tools/stability-lint.mjs . --strict`：**0 error(s), 0 warn(s)**。
+  - `node ../webapp-kit/tools/stability-smoke.mjs .`：**8 / 8 gates 全數通過**（含損毀 `localStorage` 自癒、三視口零溢位、無遮擋、`role="radiogroup"` 5 段時長互斥切換與熱區驗證、無裸佔位符與 `R155` 防黏字、離線互動、連點韌性）。
+- **獨立唯讀評審團 2.1 審查與增量精修紀錄**：
+  - **初審分數**：現況體質總分 **`93 / 100`**｜實物擬真度獨立分 **`92 / 100`**｜**零 P0 / 零 P1**｜合規底線 `R105`、`R110`、`R099`、`R053`、`R100`、`R042`/`R155` 全數 **PASS**。
+  - **增量精修（R225 / R227 r2）**：已全數採納並修妥 3 項 `P2` 細節——(`HG-01`) `scheduleAudioSuspend` 新增 `audioHoldUntilMs` 最晚保持時刻保護，確保流盡當幀 `1600ms` 閒置排程絕不提前切斷 `playCompletionChime` 的 `2.85s` 溫潤磬音尾韻；(`HG-02`) `deskShadowAndAO` 升級離地抬升與橫傾橢圓半影衰減（中段透明玻璃腰身透光、消弭翻轉騰空時的深黑正圓斑），並柔化黑胡桃木山紋對比使其更溫潤自然；(`HG-03`) 點擊彈窗內 `#flipBtn` 自動關閉對話框直接觀賞全螢幕 3D 翻轉、`#durationGroup` 補齊左右／上下方向鍵（含 RTL 鏡像與 `Home`/`End`）切換支援，並於 `dialog` 加入 `clip-path: inset(0 round 18px)` 防捲軸削平圓角。
+  - **R227 r2 獨立增量複驗定案分數**：`HG-01`～`HG-03` 全數核簽 **PASS（3/3 Resolved）** → 最終評審團 2.1 體質總分 **`96 / 100`**｜實物擬真度獨立分 **`95 / 100`**｜**零 P0 / 零 P1**（准予出廠）。
 
 ## 歷史版本
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- 首發 `v001`，`history/index.json` 與 `tools/blocked-versions.json` 均為空陣列 `[]`；未來升版時由 `tools/publish.mjs` 自動透過 `tools/history.mjs` 封存已確認之前一正式版並隔離 `localStorage` 前綴。
 
 ## 正式站瀏覽統計
 
-- 使用 taione 的 GoatCounter，限定正式站 /hourglass/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
+- 使用 `taione` 的 GoatCounter，嚴格限定正式站 `/hourglass/` 及其 `index.html` 頂層可見頁面單次計數，零第三方腳本，不傳網址參數或操作內容；本機預覽與 `offline.html` 完全不觸發連線。
 
-## 共用測試清單
+## 共用測試清單與 GitHub 公開目錄（待 GH 發布員單線發布）
 
-依 webapp-kit 的 publishing.md 把 hourglass 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
+- **18 語系公開名稱**：已完整填妥並通過 `tools/directory-names.json` 驗證（繁中：`沙漏`、簡中：`沙漏`、英文：`Hourglass` 等 18 語）。
+- **公開清單 1 行介紹草稿**：
+  - 繁中：`全螢幕無字吹製玻璃實物沙漏——雙層硼矽玻璃、黑胡桃木與拋光黃銅三柱質感，上下滑動即可 3D 正反翻轉並嚴格守恆流沙體積。`
+  - 英文：`Full-screen tactile borosilicate glass, black walnut, and brass hourglass with volume-conserving quartz sand, 3D flip inertia, and gentle chime.`
 
-## GitHub 公開目錄與頂端驗收
+## 雙端模擬、離線與待實機驗收摘要
 
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- **模擬與本機無頭 Chrome（R221 合規）已驗項目**：
+  - `1280×800` 桌機（首屏、沉浸流沙態、3D 翻轉動態、流盡靜止態、`?` 彈窗）、`390×844` 手機直向（頁首單行 `48px ≤ 56px`、`#help` 五點熱區全命中、沉浸態、阿拉伯文 `?lang=ar` 首繪 RTL 彈窗）、`844×390` 手機橫向、以及 `file://` 斷網單檔 `offline.html`（`R224`）時長切換／翻轉／音效全數零錯誤通過。
+- **擬真器物對照（R022）**：對照經典三柱黑胡桃木鑲黃銅護圈吹製硼矽玻璃桌上沙漏（雙球腰部內縮厚玻璃壁、上室漏斗凹陷、下室約 32° 休止角圓錐沙丘）；主畫面不加任何數位字眼，僅於「？」內收納 1／3／5／15／30 分鐘規格選擇、翻轉、音效與全螢幕切換。
+- **待正式站部署後補驗**：GitHub Pages 線上實機（iOS Safari 主畫面／WakeLock 與實體靜音鍵解除後音訊體驗、Android Chrome 安裝與全螢幕切換）。

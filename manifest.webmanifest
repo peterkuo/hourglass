@@ -1,12 +1,12 @@
 {
-  "name": "hourglass",
-  "short_name": "hourglass",
+  "name": "Hourglass",
+  "short_name": "Hourglass",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#c8c2b8",
+  "theme_color": "#c8c2b8",
   "icons": [
     {
       "src": "./icons/app-192.png",

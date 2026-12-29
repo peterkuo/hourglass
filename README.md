@@ -1,6 +1,10 @@
-# hourglass
+# Hourglass (`hourglass`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+A tactile, full-screen blown borosilicate glass, American black walnut, and polished brass desk hourglass for phones, tablets, and desktop browsers. Built around a pure physical-object experience—zero digital countdown numbers, sliders, or buttons cluttering the stage.
+
+- **Authentic optics & volume conservation**: Double-wall borosilicate glass (thickened at the pinched waist, crystal-clear through the center) houses fine quartz sand whose levels are solved from exact cross-sectional volume integration `V(h) = ∫ π r_inner(y)² dy` with an upper funnel crater and lower 32° angle-of-repose sand cone.
+- **Natural 3D flip**: Swipe up or down anywhere (or double-tap the hourglass / press `F` or `Space`) to turn the hourglass 180° in 3D; flipping partway strictly conserves the exact sand volume in each bulb.
+- **Quiet settings inside `?`**: Choose `1 min`, `3 min` (default), `5 min`, `15 min`, or `30 min`, toggle the soft sand whisper & completion chime (`M`), switch among 18 languages, or save a standalone offline HTML copy (`Ctrl+S` / `⌘S`).
 
 ## Page views
 
@@ -8,7 +12,7 @@ On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) co
 
 ## Updates and offline use
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If sand is actively flowing, the update takes effect next time you open the app. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
 
 To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
 
@@ -16,7 +20,7 @@ With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open
 
 For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
+Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only language, sand duration, and sound preferences are saved locally.
 
 ## Version history
 
@@ -31,15 +35,14 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
+node tools/state-test.mjs
 node tools/preview.mjs
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
+Open [the preview](http://127.0.0.1:4173/). Fill all 18 localized display names in `tools/directory-names.json` before publishing.
 
 ## Author and license
 
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md) · [Product Story](docs/PRODUCT-STORY.md)
