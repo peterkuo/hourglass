@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v001",
+  "checkedVersion": "v003",
   "sources": [
     {
       "id": "devices",
@@ -21,6 +21,15 @@
       "scope": "主畫面零倒數數字、零滑桿、零按鈕之全螢幕單一沙漏實物舞台，頂列自動淡化且設定收納於問號彈窗",
       "reason": "落實創作者「質感要像真品實物，不要旁邊多字眼，設定好就是個實物的感覺」核心定案，同時保留點擊空白處與鍵盤喚回頂列的可達性",
       "version": "v001"
+    },
+    {
+      "id": "real-backdrop-framing",
+      "kind": "approved",
+      "source": "docs/KNOWLEDGE.md",
+      "section": "真人定案摘要與代號",
+      "scope": "問號選單匯入或拖放／貼上實景背景照片、硼矽玻璃真光學折射與木座承影融合及借位構圖鎖定",
+      "reason": "讓胡桃木沙漏真實融入使用者書桌環境，鎖定後手勢完全回到 3D 翻轉互動零誤觸",
+      "version": "v003"
     }
   ],
   "tasks": [
@@ -94,10 +103,11 @@
     },
     {
       "id": "chrome-settings",
-      "name": "喚回沉浸頂列並操作問號彈窗內的 5 段流沙時長、翻轉、音效、18 語系、分享與離線下載",
+      "name": "喚回沉浸頂列並操作問號彈窗內的實景背景匯入與構圖鎖定、5 段流沙時長、翻轉、音效、18 語系、分享與離線下載",
       "sources": [
         "devices",
-        "immersive-object"
+        "immersive-object",
+        "real-backdrop-framing"
       ],
       "environments": [
         {

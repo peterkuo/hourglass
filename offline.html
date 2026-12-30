@@ -49,6 +49,7 @@
   --ink: #1e211f;
   --ink-muted: #393d3a;
   --accent: #2f4b3f;
+  --focus: #245c4b;
   --line: #e2dfd7;
   --radius: 12px;
   --tap-min: 44px;
@@ -228,7 +229,7 @@ button, select, #offline {
   touch-action: manipulation;
 }
 button:active { filter: brightness(.91); }
-:focus-visible { outline: 3px solid #245c4b; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 dialog {
   color: var(--ink);
@@ -555,7 +556,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
             if (t) document.getElementById('appTitle').textContent = t;
           })();
         </script>
-        <span class="meta-line" dir="ltr"><small id="version">v002</small>&nbsp;<small class="byline">by TaiOne</small></span>
+        <span class="meta-line" dir="ltr"><small id="version">v003</small>&nbsp;<small class="byline">by TaiOne</small></span>
       </div>
       <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
@@ -567,7 +568,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <form method="dialog" class="dialog-head">
       <div class="dialog-title-wrap">
         <h2 id="guide" data-text="help">Help</h2>
-        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v002</span> by TaiOne</span>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v003</span> by TaiOne</span>
       </div>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -612,16 +613,16 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
         </span>
       </button>
     </div>
-    <section class="guide-box">
-      <h3 data-text="guideTitle">How to interact</h3>
-      <p data-text="guideBody">Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb; tap empty background anytime to show or hide the top bar.</p>
-      <p class="guide-note" data-text="audioHint">On phones and tablets, turn off Silent mode to hear the soft sand whisper and singing chime when the last grain falls. Keys: F or Space flips, M toggles sound.</p>
-    </section>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb. You can also import a real photo as the backdrop here (or drag and drop / paste an image), align desk framing and depth-of-field blur, and lock it in place. Tap empty background anytime to show or hide the top bar.</p>
+      <p class="guide-note" data-text="audioHint">On phones and tablets, turn off Silent mode to hear the soft sand whisper and singing chime when the last grain falls. Keys: F or Space flips, M toggles sound.</p>
+    </section>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -654,7 +655,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -715,7 +716,7 @@ const messages = {
     "fullscreenEnter": "Full screen",
     "fullscreenExit": "Exit full screen",
     "guideTitle": "How to interact",
-    "guideBody": "Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb; tap empty background anytime to show or hide the top bar.",
+    "guideBody": "Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb. You can also import a real photo as the backdrop here (or drag and drop / paste an image), align desk framing and depth-of-field blur, and lock it in place. Tap empty background anytime to show or hide the top bar.",
     "audioHint": "On phones and tablets, turn off Silent mode to hear the soft sand whisper and singing chime when the last grain falls. Keys: F or Space flips, M toggles sound.",
     "shareText": "Hourglass — a crystal-clear borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand."
   },
@@ -774,7 +775,7 @@ const messages = {
     "fullscreenEnter": "全螢幕沉浸",
     "fullscreenExit": "退出全螢幕",
     "guideTitle": "把玩方式",
-    "guideBody": "在畫面上下滑動拖曳，或雙擊沙漏本體，即可將整座沙漏以 3D 慣性平順翻轉 180°。中途翻轉時上下沙室體積嚴格守恆；輕點空白背景可隨時喚回或隱藏頂列。",
+    "guideBody": "在畫面上下滑動拖曳，或雙擊沙漏本體，即可將整座沙漏以 3D 慣性平順翻轉 180°，中途翻轉時上下沙室體積嚴格守恆。亦可在說明選單匯入實景照片當背景（支援拖放或貼上圖片），透過「調整構圖」對齊桌面位置與景深柔焦後鎖定，讓沙漏自然融入真實環境。輕點空白背景可隨時喚回或隱藏頂列。",
     "audioHint": "手機與平板請關閉實體靜音鍵，即可聽見細沙擦過玻璃的微風聲與流盡時的溫潤磬音。鍵盤：F 或空白鍵翻轉、M 切換靜音。",
     "shareText": "沙漏 — 晶瑩吹製玻璃、黑胡桃木與黃銅立柱的無字實物沙漏，感受真實體積守恆流沙與溫潤清音。"
   },
@@ -833,7 +834,7 @@ const messages = {
     "fullscreenEnter": "全屏沉浸",
     "fullscreenExit": "退出全屏",
     "guideTitle": "把玩方式",
-    "guideBody": "在画面上下滑动拖拽，或双击沙漏本体，即可将整座沙漏以 3D 惯性平顺翻转 180°。中途翻转时上下沙室体积严格守恒；轻点空白处可随时唤回或隐藏顶栏。",
+    "guideBody": "在画面上下滑动拖拽，或双击沙漏本体，即可将整座沙漏以 3D 惯性平顺翻转 180°，中途翻转时上下沙室体积严格守恒。亦可在说明菜单导入实景照片作为背景（支持拖放或粘贴图片），通过“调整构图”对齐桌面位置与景深柔焦后锁定，让沙漏自然融入真实环境。轻点空白处可随时唤回或隐藏顶栏。",
     "audioHint": "手机与平板请关闭实体静音键，即可听见细沙擦过玻璃的微风声与流尽时的温润磬音。键盘：F 或空格键翻转、M 切换静音。",
     "shareText": "沙漏 — 晶莹吹制玻璃、黑胡桃木与黄铜立柱的无字实物沙漏，感受真实体积守恒流沙与温润清音。"
   },
@@ -892,7 +893,7 @@ const messages = {
     "fullscreenEnter": "全画面表示",
     "fullscreenExit": "全画面を終了",
     "guideTitle": "使い方",
-    "guideBody": "画面を上下にスワイプするか本体をダブルタップすると、砂時計が滑らかに180度回転します。途中で返しても上下の砂量は正確に保たれ、余白をタップすると上部バーの表示・非表示を切り替えられます。",
+    "guideBody": "画面を上下にスワイプするか本体をダブルタップすると、砂時計が滑らかに180度回転し、途中で返しても上下の砂量は正確に保たれます。このメニューから実景写真を背景に読み込むこともでき（画像のドラッグ＆ドロップや貼り付けにも対応）、「構図を調整」で机の位置と背景ぼかしを合わせて固定できます。余白をタップすると上部バーの表示・非表示を切り替えられます。",
     "audioHint": "スマートフォンではマナーモードを解除すると、かすかな砂の音と落ちきったときの澄んだ余韻が聞こえます。キー操作：F または Space で反転、M で消音。",
     "shareText": "砂時計 — 透明な吹きガラスと黒胡桃・真鍮で仕立てた、文字のない静かな実物感の砂時計。"
   },
@@ -951,7 +952,7 @@ const messages = {
     "fullscreenEnter": "전체 화면",
     "fullscreenExit": "전체 화면 종료",
     "guideTitle": "조작 방법",
-    "guideBody": "화면을 위아래로 쓸어 넘기거나 모래시계를 두 번 탭하면 3D로 부드럽게 뒤집힙니다. 도중에 뒤집어도 위아래 모래 부피가 정확히 보존되며, 빈 배경을 탭하면 상단 바를 표시하거나 숨깁니다.",
+    "guideBody": "화면을 위아래로 쓸어 넘기거나 모래시계를 두 번 탭하면 3D로 부드럽게 뒤집히며, 도중에 뒤집어도 위아래 모래 부피가 정확히 보존됩니다. 도움말 메뉴에서 실제 사진을 배경으로 불러오고(드래그 앤 드롭·붙여넣기 지원) 구도와 배경 흐림을 책상에 맞춰 잠글 수도 있습니다. 빈 배경을 탭하면 상단 바를 표시하거나 숨깁니다.",
     "audioHint": "휴대폰과 태블릿에서는 무음 모드를 해제해야 잔잔한 모래 소리와 마지막 모래알이 떨어질 때의 맑은 울림이 들립니다. 키보드: F 또는 Space 뒤집기, M 음소거.",
     "shareText": "모래시계 — 투명한 붕규산 유리와 호두나무, 황동 기둥으로 빚은 실물 감각의 모래시계."
   },
@@ -1010,7 +1011,7 @@ const messages = {
     "fullscreenEnter": "Pantalla completa",
     "fullscreenExit": "Salir de pantalla completa",
     "guideTitle": "Cómo interactuar",
-    "guideBody": "Desliza hacia arriba o abajo en cualquier punto —o toca dos veces el reloj— para darle la vuelta suavemente en 3D. Al girarlo a mitad conserva el volumen exacto de arena; toca el fondo vacío para mostrar u ocultar la barra superior.",
+    "guideBody": "Desliza hacia arriba o abajo en cualquier punto —o toca dos veces el reloj— para darle la vuelta suavemente en 3D; al girarlo a mitad conserva el volumen exacto de arena. También puedes importar una foto real como fondo desde este menú (o arrastrar y pegar una imagen), ajustar el encuadre sobre tu mesa y el desenfoque, y bloquearlo. Toca el fondo vacío para mostrar u ocultar la barra superior.",
     "audioHint": "En móviles y tabletas, desactiva el modo silencio para oír el roce de la arena y el timbre final. Teclas: F o Espacio girar, M sonido.",
     "shareText": "Reloj de arena — vidrio borosilicato cristalino, nogal negro y latón pulido con flujo de arena real."
   },
@@ -1069,7 +1070,7 @@ const messages = {
     "fullscreenEnter": "Tela cheia",
     "fullscreenExit": "Sair da tela cheia",
     "guideTitle": "Como interagir",
-    "guideBody": "Deslize para cima ou para baixo — ou toque duas vezes na ampulheta — para virá-la suavemente em 3D. Virar no meio preserva o volume exato de areia em cada câmara; toque no fundo vazio para mostrar ou ocultar a barra superior.",
+    "guideBody": "Deslize para cima ou para baixo — ou toque duas vezes na ampulheta — para virá-la suavemente em 3D; virar no meio preserva o volume exato de areia em cada câmara. Você também pode importar uma foto real como fundo neste menu (ou arrastar e colar uma imagem), alinhar o enquadramento à mesa com desfoque de profundidade e bloquear. Toque no fundo vazio para mostrar ou ocultar a barra superior.",
     "audioHint": "No celular ou tablet, desative o modo silencioso para ouvir o sussurro da areia e o toque ao terminar. Teclas: F ou Espaço virar, M som.",
     "shareText": "Ampulheta — vidro borossilicato cristalino, nogueira escura e latão polido com fluxo físico de areia."
   },
@@ -1128,7 +1129,7 @@ const messages = {
     "fullscreenEnter": "Plein écran",
     "fullscreenExit": "Quitter le plein écran",
     "guideTitle": "Comment manipuler",
-    "guideBody": "Glissez vers le haut ou le bas — ou touchez deux fois le sablier — pour le retourner en douceur en 3D. Un retournement en cours conserve exactement le volume de sable ; touchez le fond pour afficher ou masquer la barre supérieure.",
+    "guideBody": "Glissez vers le haut ou le bas — ou touchez deux fois le sablier — pour le retourner en douceur en 3D ; un retournement en cours conserve exactement le volume de sable. Vous pouvez aussi importer une photo réelle en arrière-plan depuis ce menu (ou glisser-déposer / coller une image), ajuster le cadrage sur votre bureau et le flou de profondeur, puis verrouiller. Touchez le fond pour afficher ou masquer la barre supérieure.",
     "audioHint": "Sur mobile, désactivez le mode silencieux pour entendre le souffle du sable et la résonance finale. Clavier : F ou Espace retourner, M son.",
     "shareText": "Sablier — verre borosilicate limpide, noyer noir et laiton poli au sable parfaitement conservé."
   },
@@ -1187,7 +1188,7 @@ const messages = {
     "fullscreenEnter": "Vollbild",
     "fullscreenExit": "Vollbild beenden",
     "guideTitle": "Bedienung",
-    "guideBody": "Streiche nach oben oder unten — oder tippe doppelt auf die Sanduhr —, um sie sanft in 3D zu wenden. Auch beim vorzeitigen Wenden bleibt das Sandvolumen exakt erhalten; ein Tipp ins Leere blendet die Kopfleiste ein oder aus.",
+    "guideBody": "Streiche nach oben oder unten — oder tippe doppelt auf die Sanduhr —, um sie sanft in 3D zu wenden; auch beim vorzeitigen Wenden bleibt das Sandvolumen exakt erhalten. In diesem Menü kannst du zudem ein echtes Foto als Hintergrund importieren (auch per Drag-and-drop oder Einfügen), Bildausschnitt sowie Tiefenunschärfe am Tisch ausrichten und sperren. Ein Tipp ins Leere blendet die Kopfleiste ein oder aus.",
     "audioHint": "Auf Smartphones den Stummmodus ausschalten, um das feine Sandrauschen und den Endklang zu hören. Tasten: F oder Leertaste wenden, M Ton.",
     "shareText": "Sanduhr — klares Borosilikatglas, Schwarznuss und Messing mit volumengetreuem Quarzsand."
   },
@@ -1246,7 +1247,7 @@ const messages = {
     "fullscreenEnter": "Schermo intero",
     "fullscreenExit": "Esci da schermo intero",
     "guideTitle": "Come interagire",
-    "guideBody": "Scorri verso l’alto o il basso — o tocca due volte la clessidra — per capovolgerla con fluidità in 3D. Il capovolgimento intermedio conserva esattamente il volume di sabbia; tocca lo sfondo per mostrare o nascondere la barra superiore.",
+    "guideBody": "Scorri verso l’alto o il basso — o tocca due volte la clessidra — per capovolgerla con fluidità in 3D; il capovolgimento intermedio conserva esattamente il volume di sabbia. Da questo menu puoi anche importare una foto reale come sfondo (o trascinare e incollare un’immagine), regolare l’inquadratura sul tavolo e la sfocatura, quindi bloccarla. Tocca lo sfondo per mostrare o nascondere la barra superiore.",
     "audioHint": "Su telefono o tablet disattiva il silenzioso per sentire il fruscio della sabbia e il tocco finale. Tasti: F o Spazio capovolge, M audio.",
     "shareText": "Clessidra — vetro borosilicato limpido, noce nero e ottone lucido con sabbia a volume reale."
   },
@@ -1305,7 +1306,7 @@ const messages = {
     "fullscreenEnter": "Полный экран",
     "fullscreenExit": "Выйти из полного экрана",
     "guideTitle": "Как взаимодействовать",
-    "guideBody": "Проведите вверх или вниз — либо дважды коснитесь часов — чтобы плавно перевернуть их в 3D. При перевороте на полпути объём песка в колбах точно сохраняется; касание фона скрывает или возвращает верхнюю панель.",
+    "guideBody": "Проведите вверх или вниз — либо дважды коснитесь часов — чтобы плавно перевернуть их в 3D; при перевороте на полпути объём песка в колбах точно сохраняется. В этом меню также можно загрузить реальное фото в качестве фона (поддерживаются перетаскивание и вставка), выровнять композицию по столу, настроить размытие глубины и закрепить. Касание фона скрывает или возвращает верхнюю панель.",
     "audioHint": "На телефоне отключите беззвучный режим, чтобы слышать тихий шорох песка и мягкий звон в конце. Клавиши: F или Пробел переворот, M звук.",
     "shareText": "Песочные часы — прозрачное боросиликатное стекло, чёрный орех и латунь с точным сохранением объёма песка."
   },
@@ -1364,7 +1365,7 @@ const messages = {
     "fullscreenEnter": "Tam ekran",
     "fullscreenExit": "Tam ekrandan çık",
     "guideTitle": "Nasıl kullanılır",
-    "guideBody": "Kum saatini 3B olarak yumuşakça çevirmek için yukarı veya aşağı kaydırın ya da çift dokunun. Yarıda çevirdiğinizde kum hacmi birebir korunur; üst çubuğu göstermek veya gizlemek için boş alana dokunun.",
+    "guideBody": "Kum saatini 3B olarak yumuşakça çevirmek için yukarı veya aşağı kaydırın ya da çift dokunun; yarıda çevirdiğinizde kum hacmi birebir korunur. Ayrıca bu menüden gerçek bir fotoğrafı arka plan olarak içe aktarabilir (sürükleyip bırakma veya yapıştırma desteklenir), masa hizasını ve alan derinliği bulanıklığını ayarlayıp kilitleyebilirsiniz. Üst çubuğu göstermek veya gizlemek için boş alana dokunun.",
     "audioHint": "Telefon ve tablette kum fısıltısını ve bitiş tınısını duymak için sessiz modu kapatın. Tuşlar: F veya Boşluk çevir, M ses.",
     "shareText": "Kum Saati — berrak borosilikat cam, siyah ceviz ve pirinçten gerçekçi hacim korumalı kum saati."
   },
@@ -1423,7 +1424,7 @@ const messages = {
     "fullscreenEnter": "ملء الشاشة",
     "fullscreenExit": "إنهاء ملء الشاشة",
     "guideTitle": "طريقة التفاعل",
-    "guideBody": "اسحب لأعلى أو لأسفل — أو انقر مرتين على الساعة الرملية — لقلبها بسلاسة ثلاثية الأبعاد. عند قلبها في المنتصف يُحفظ حجم الرمل بدقة بين الحجرتين؛ والمس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه.",
+    "guideBody": "اسحب لأعلى أو لأسفل — أو انقر مرتين على الساعة الرملية — لقلبها بسلاسة ثلاثية الأبعاد، مع حفظ حجم الرمل بدقة بين الحجرتين. يمكنك أيضًا استيراد صورة حقيقية كخلفية من هذه القائمة (أو سحب صورة وإفلاتها أو لصقها)، وضبط التموضع على المكتب وعزل الخلفية ثم قفله. المس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه.",
     "audioHint": "على الهاتف أو الجهاز اللوحي، أوقف الوضع الصامت لسماع همس الرمل والرنين الهادئ عند آخر حبّة. المفاتيح: F أو المسافة للقلب، M للصوت.",
     "shareText": "ساعة رملية — زجاج بوروسيليكات صافٍ وخشب الجوز الأسود والنحاس المصقول بانسياب رمل واقعي."
   },
@@ -1482,7 +1483,7 @@ const messages = {
     "fullscreenEnter": "फ़ुल स्क्रीन",
     "fullscreenExit": "फ़ुल स्क्रीन से बाहर",
     "guideTitle": "कैसे चलाएँ",
-    "guideBody": "रेतघड़ी को 3D में सहजता से पलटने के लिए ऊपर या नीचे स्वाइप करें या उस पर दो बार टैप करें। बीच में पलटने पर भी दोनों कक्षों में रेत का आयतन पूरी तरह संरक्षित रहता है; ऊपरी पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें।",
+    "guideBody": "रेतघड़ी को 3D में सहजता से पलटने के लिए ऊपर या नीचे स्वाइप करें या उस पर दो बार टैप करें; बीच में पलटने पर भी दोनों कक्षों में रेत का आयतन पूरी तरह संरक्षित रहता है। आप इस मेन्यू से असली फ़ोटो को पृष्ठभूमि के रूप में आयात भी कर सकते हैं (ड्रैग-एंड-ड्रॉप या पेस्ट समर्थित), मेज़ के अनुसार फ़्रेम व गहराई का धुँधलापन मिलाकर लॉक कर सकते हैं। ऊपरी पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें।",
     "audioHint": "फ़ोन पर रेत की हल्की सरसराहट और अंतिम कण गिरने की मधुर ध्वनि सुनने के लिए साइलेंट मोड बंद करें। कुंजियाँ: F या Space पलटें, M ध्वनि।",
     "shareText": "रेतघड़ी — पारदर्शी काँच, अखरोट की लकड़ी और पीतल से बनी जीवंत रेतघड़ी।"
   },
@@ -1541,7 +1542,7 @@ const messages = {
     "fullscreenEnter": "পূর্ণ স্ক্রিন",
     "fullscreenExit": "পূর্ণ স্ক্রিন বন্ধ করুন",
     "guideTitle": "কীভাবে ব্যবহার করবেন",
-    "guideBody": "বালিঘড়িটি 3D-তে মসৃণভাবে উল্টাতে উপরে বা নিচে সোয়াইপ করুন অথবা দুইবার ট্যাপ করুন। মাঝপথে উল্টালেও দুই প্রকোষ্ঠের বালির আয়তন নিখুঁত থাকে; উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন।",
+    "guideBody": "বালিঘড়িটি 3D-তে মসৃণভাবে উল্টাতে উপরে বা নিচে সোয়াইপ করুন অথবা দুইবার ট্যাপ করুন; মাঝপথে উল্টালেও দুই প্রকোষ্ঠের বালির আয়তন নিখুঁত থাকে। এই মেনু থেকে বাস্তব ছবি পটভূমি হিসেবে যোগ করতেও পারেন (ড্র্যাগ-অ্যান্ড-ড্রপ বা পেস্ট সমর্থিত), টেবিলের অবস্থান ও গভীরতার ঝাপসাভাব মিলিয়ে লক করতে পারেন। উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন।",
     "audioHint": "ফোনে বালির মৃদু খসখস ও শেষ দানার সুর শুনতে সাইলেন্ট মোড বন্ধ রাখুন। কীবোর্ড: F বা Space উল্টান, M শব্দ।",
     "shareText": "বালিঘড়ি — স্বচ্ছ বোরোসিলিকেট কাচ, আখরোট কাঠ ও পিতলের বাস্তবধর্মী বালিঘড়ি।"
   },
@@ -1600,7 +1601,7 @@ const messages = {
     "fullscreenEnter": "Layar penuh",
     "fullscreenExit": "Keluar layar penuh",
     "guideTitle": "Cara berinteraksi",
-    "guideBody": "Geser ke atas atau bawah — atau ketuk dua kali jam pasir — untuk membaliknya secara mulus dalam 3D. Membalik di tengah jalan tetap menjaga volume pasir secara presisi; ketuk latar kosong untuk menampilkan atau menyembunyikan bilah atas.",
+    "guideBody": "Geser ke atas atau bawah — atau ketuk dua kali jam pasir — untuk membaliknya secara mulus dalam 3D; membalik di tengah jalan tetap menjaga volume pasir secara presisi. Anda juga dapat mengimpor foto asli sebagai latar dari menu ini (mendukung seret-lepas atau tempel gambar), menyesuaikan komposisi meja dan blur kedalaman, lalu menguncinya. Ketuk latar kosong untuk menampilkan atau menyembunyikan bilah atas.",
     "audioHint": "Di ponsel atau tablet, matikan mode senyap agar desir halus pasir dan denting akhir terdengar. Tombol: F atau Spasi balik, M suara.",
     "shareText": "Jam Pasir — kaca borosilikat jernih, kayu kenari hitam, dan kuningan dengan aliran pasir fisik."
   },
@@ -1659,7 +1660,7 @@ const messages = {
     "fullscreenEnter": "Toàn màn hình",
     "fullscreenExit": "Thoát toàn màn hình",
     "guideTitle": "Cách tương tác",
-    "guideBody": "Vuốt lên hoặc xuống — hoặc chạm đúp vào đồng hồ cát — để lật mượt mà trong không gian 3D. Lật giữa chừng vẫn bảo toàn chính xác thể tích cát ở hai bầu; chạm vùng trống để hiện hoặc ẩn thanh trên.",
+    "guideBody": "Vuốt lên hoặc xuống — hoặc chạm đúp vào đồng hồ cát — để lật mượt mà trong không gian 3D; lật giữa chừng vẫn bảo toàn chính xác thể tích cát ở hai bầu. Bạn cũng có thể nhập ảnh thật làm phông nền ngay trong trình đơn này (hỗ trợ kéo thả hoặc dán ảnh), căn chỉnh bố cục mặt bàn cùng độ mờ chiều sâu rồi khóa cố định. Chạm vùng trống để hiện hoặc ẩn thanh trên.",
     "audioHint": "Trên điện thoại, hãy tắt chế độ im lặng để nghe tiếng cát lướt nhẹ và tiếng chuông ngân khi hạt cuối rơi xuống. Phím: F hoặc Space lật, M âm thanh.",
     "shareText": "Đồng hồ cát — thủy tinh borosilicate trong suốt, gỗ óc chó đen và đồng thau với dòng cát bảo toàn thể tích."
   },
@@ -1718,7 +1719,7 @@ const messages = {
     "fullscreenEnter": "เต็มหน้าจอ",
     "fullscreenExit": "ออกจากเต็มหน้าจอ",
     "guideTitle": "วิธีเล่น",
-    "guideBody": "ปัดขึ้นหรือลงที่ใดก็ได้ — หรือแตะสองครั้งที่นาฬิกาทราย — เพื่อพลิกกลับ 3 มิติอย่างนุ่มนวล การพลิกกลางคันจะคงปริมาตรทรายในกระเปาะทั้งสองอย่างแม่นยำ แตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน",
+    "guideBody": "ปัดขึ้นหรือลงที่ใดก็ได้ — หรือแตะสองครั้งที่นาฬิกาทราย — เพื่อพลิกกลับ 3 มิติอย่างนุ่มนวล โดยคงปริมาตรทรายในกระเปาะทั้งสองอย่างแม่นยำ คุณยังสามารถนำเข้าภาพถ่ายจริงเป็นพื้นหลังจากเมนูนี้ (รองรับการลากวางหรือวางรูปภาพ) ปรับจัดองค์ประกอบให้ตรงพื้นโต๊ะพร้อมความเบลอระยะชัดลึกแล้วล็อกไว้ได้ แตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน",
     "audioHint": "บนมือถือหรือแท็บเล็ต โปรดปิดโหมดเงียบเพื่อฟังเสียงทรายเสียดแก้วเบา ๆ และเสียงกังวานเมื่อเม็ดสุดท้ายตกลง ปุ่มลัด: F หรือ Space พลิก, M เสียง",
     "shareText": "นาฬิกาทราย — แก้วบอโรซิลิเกตใสแจ๋ว ไม้วอลนัตดำ และเสาทองเหลืองขัดเงาพร้อมเม็ดทรายสมจริง"
   }
@@ -1741,6 +1742,1899 @@ function detectLanguage(preferences, language) {
 }
 
 if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Shared standalone Real-World Backdrop & Framing Lock controller (v2 — Jury 2.1 hardened, zero external dependencies).
+// Bundled inline automatically into offline.html by tools/offline.mjs and isolated by tools/history.mjs.
+(() => {
+  const MAX_PHOTO_SIDE = 2048;
+  const BLUR_SIDE = 256;
+  const MAX_DOM_CANVAS_PIXELS = 8000000;
+
+  const I18N = {
+    en: {
+      secTitle: 'Background environment',
+      modeStudio: 'Studio default',
+      modeReal: 'My real scene',
+      pickPhoto: 'Choose photo',
+      takePhoto: 'Take photo',
+      adjustFrame: 'Adjust framing',
+      removePhoto: 'Remove photo',
+      blurLabel: 'Background blur',
+      sizeLabel: 'Object scale',
+      targetObj: 'Move object',
+      targetBg: 'Move photo',
+      resetFrame: 'Reset',
+      doneLock: 'Done & lock',
+      hudHint: 'Drag to align with your desk or window · Pinch, wheel, or arrow keys',
+      dropHint: 'Drop image to use as real-world background',
+      toastApplied: 'Real-world background applied',
+      toastSessionOnly: 'Background applied for this session (offline storage restricted)',
+      toastLocked: 'Framing locked — gestures now control the object',
+      toastRemoved: 'Restored studio background',
+      toastBadFile: 'Please select a valid image file'
+    },
+    'zh-TW': {
+      secTitle: '背景環境',
+      modeStudio: '原廠攝影棚',
+      modeReal: '我的實景背景',
+      pickPhoto: '選擇照片',
+      takePhoto: '拍攝照片',
+      adjustFrame: '調整構圖',
+      removePhoto: '移除照片',
+      blurLabel: '背景景深柔焦',
+      sizeLabel: '擺件大小',
+      targetObj: '移動擺件',
+      targetBg: '移動照片',
+      resetFrame: '重設對齊',
+      doneLock: '完成並鎖定',
+      hudHint: '拖曳或方向鍵對齊桌面與窗邊位置 · 雙指或滾輪縮放大小',
+      dropHint: '放開圖片以套用為實景背景',
+      toastApplied: '已套用我的實景背景',
+      toastSessionOnly: '已套用實景背景（目前環境僅當次有效）',
+      toastLocked: '構圖已鎖定，手勢已恢復操作器物',
+      toastRemoved: '已恢復原廠攝影棚背景',
+      toastBadFile: '請選擇有效的圖片檔案'
+    },
+    'zh-CN': {
+      secTitle: '背景环境',
+      modeStudio: '原厂摄影棚',
+      modeReal: '我的实景背景',
+      pickPhoto: '选择照片',
+      takePhoto: '拍摄照片',
+      adjustFrame: '调整构图',
+      removePhoto: '移除照片',
+      blurLabel: '背景景深柔焦',
+      sizeLabel: '摆件大小',
+      targetObj: '移动摆件',
+      targetBg: '移动照片',
+      resetFrame: '重置对齐',
+      doneLock: '完成并锁定',
+      hudHint: '拖拽或方向键对齐桌面与窗边位置 · 双指或滚轮缩放大小',
+      dropHint: '松开图片以设为实景背景',
+      toastApplied: '已应用我的实景背景',
+      toastSessionOnly: '已应用实景背景（当前环境仅本次有效）',
+      toastLocked: '构图已锁定，手势已恢复操作器物',
+      toastRemoved: '已恢复原厂摄影棚背景',
+      toastBadFile: '请选择有效的图片文件'
+    },
+    ja: {
+      secTitle: '背景環境',
+      modeStudio: 'スタジオ背景',
+      modeReal: '実景フォト背景',
+      pickPhoto: '写真を選択',
+      takePhoto: '写真を撮る',
+      adjustFrame: '構図を調整',
+      removePhoto: '写真を削除',
+      blurLabel: '背景ボケ量',
+      sizeLabel: 'サイズ',
+      targetObj: '本体を移動',
+      targetBg: '写真を移動',
+      resetFrame: 'リセット',
+      doneLock: '完了して固定',
+      hudHint: 'ドラッグや矢印キーで位置合わせ · ピンチ／ホイールで拡大縮小',
+      dropHint: '画像をドロップして実景背景に設定',
+      toastApplied: '実景背景を適用しました',
+      toastSessionOnly: '実景背景を適用しました（このセッションのみ保存）',
+      toastLocked: '構図を固定しました',
+      toastRemoved: 'スタジオ背景に戻しました',
+      toastBadFile: '有効な画像ファイルを選択してください'
+    },
+    ko: {
+      secTitle: '배경 환경',
+      modeStudio: '스튜디오 기본',
+      modeReal: '내 공간 사진',
+      pickPhoto: '사진 선택',
+      takePhoto: '사진 촬영',
+      adjustFrame: '구도 조정',
+      removePhoto: '사진 제거',
+      blurLabel: '배경 흐림(보케)',
+      sizeLabel: '오브제 크기',
+      targetObj: '오브제 이동',
+      targetBg: '사진 이동',
+      resetFrame: '초기화',
+      doneLock: '완료 및 잠금',
+      hudHint: '드래그·방향키로 위치 맞춤 · 두 손가락이나 휠로 크기 조절',
+      dropHint: '이미지를 놓아 실제 배경으로 적용',
+      toastApplied: '내 공간 배경이 적용되었습니다',
+      toastSessionOnly: '배경이 적용되었습니다 (현재 세션에서만 유지)',
+      toastLocked: '구도가 잠겼습니다',
+      toastRemoved: '스튜디오 배경으로 복원했습니다',
+      toastBadFile: '올바른 이미지 파일을 선택해 주세요'
+    },
+    es: {
+      secTitle: 'Entorno de fondo',
+      modeStudio: 'Estudio',
+      modeReal: 'Mi foto real',
+      pickPhoto: 'Elegir foto',
+      takePhoto: 'Tomar foto',
+      adjustFrame: 'Ajustar encuadre',
+      removePhoto: 'Quitar foto',
+      blurLabel: 'Desenfoque',
+      sizeLabel: 'Tamaño',
+      targetObj: 'Mover objeto',
+      targetBg: 'Mover foto',
+      resetFrame: 'Restablecer',
+      doneLock: 'Listo y bloquear',
+      hudHint: 'Arrastra o usa flechas para alinear · Pellizca o usa la rueda para escalar',
+      dropHint: 'Suelta la imagen para usarla de fondo',
+      toastApplied: 'Fondo real aplicado',
+      toastSessionOnly: 'Fondo aplicado en esta sesión',
+      toastLocked: 'Encuadre bloqueado',
+      toastRemoved: 'Fondo de estudio restaurado',
+      toastBadFile: 'Selecciona un archivo de imagen válido'
+    },
+    pt: {
+      secTitle: 'Ambiente de fundo',
+      modeStudio: 'Estúdio',
+      modeReal: 'Minha foto real',
+      pickPhoto: 'Escolher foto',
+      takePhoto: 'Tirar foto',
+      adjustFrame: 'Ajustar enquadramento',
+      removePhoto: 'Remover foto',
+      blurLabel: 'Desfoque',
+      sizeLabel: 'Tamanho',
+      targetObj: 'Mover objeto',
+      targetBg: 'Mover foto',
+      resetFrame: 'Redefinir',
+      doneLock: 'Concluir e travar',
+      hudHint: 'Arraste ou use as setas para alinhar · Pinça ou roda para ajustar escala',
+      dropHint: 'Solte a imagem para definir como fundo',
+      toastApplied: 'Fundo real aplicado',
+      toastSessionOnly: 'Fundo aplicado nesta sessão',
+      toastLocked: 'Enquadramento travado',
+      toastRemoved: 'Fundo de estúdio restaurado',
+      toastBadFile: 'Selecione um arquivo de imagem válido'
+    },
+    fr: {
+      secTitle: 'Arrière-plan',
+      modeStudio: 'Studio',
+      modeReal: 'Ma photo réelle',
+      pickPhoto: 'Choisir une photo',
+      takePhoto: 'Prendre une photo',
+      adjustFrame: 'Ajuster le cadrage',
+      removePhoto: 'Supprimer la photo',
+      blurLabel: 'Flou de profondeur',
+      sizeLabel: 'Taille',
+      targetObj: 'Déplacer l’objet',
+      targetBg: 'Déplacer la photo',
+      resetFrame: 'Réinitialiser',
+      doneLock: 'Valider et verrouiller',
+      hudHint: 'Glissez ou flèches pour aligner · Pincez ou molette pour zoomer',
+      dropHint: 'Déposez une image comme arrière-plan réel',
+      toastApplied: 'Arrière-plan réel appliqué',
+      toastSessionOnly: 'Arrière-plan appliqué pour cette session',
+      toastLocked: 'Cadrage verrouillé',
+      toastRemoved: 'Arrière-plan studio rétabli',
+      toastBadFile: 'Veuillez choisir une image valide'
+    },
+    de: {
+      secTitle: 'Hintergrundumgebung',
+      modeStudio: 'Studio',
+      modeReal: 'Eigenes Foto',
+      pickPhoto: 'Foto wählen',
+      takePhoto: 'Foto aufnehmen',
+      adjustFrame: 'Position anpassen',
+      removePhoto: 'Foto entfernen',
+      blurLabel: 'Tiefenunschärfe',
+      sizeLabel: 'Objektgröße',
+      targetObj: 'Objekt bewegen',
+      targetBg: 'Foto bewegen',
+      resetFrame: 'Zurücksetzen',
+      doneLock: 'Fertig & sperren',
+      hudHint: 'Ziehen oder Pfeiltasten zum Ausrichten · Zwei Finger oder Mausrad zum Skalieren',
+      dropHint: 'Bild ablegen, um es als Hintergrund zu nutzen',
+      toastApplied: 'Realer Hintergrund angewendet',
+      toastSessionOnly: 'Hintergrund für diese Sitzung aktiv',
+      toastLocked: 'Ausrichtung gesperrt',
+      toastRemoved: 'Studio-Hintergrund wiederhergestellt',
+      toastBadFile: 'Bitte eine gültige Bilddatei wählen'
+    },
+    it: {
+      secTitle: 'Ambiente di sfondo',
+      modeStudio: 'Studio',
+      modeReal: 'Mia foto reale',
+      pickPhoto: 'Scegli foto',
+      takePhoto: 'Scatta foto',
+      adjustFrame: 'Regola inquadratura',
+      removePhoto: 'Rimuovi foto',
+      blurLabel: 'Sfocatura',
+      sizeLabel: 'Dimensione',
+      targetObj: 'Sposta oggetto',
+      targetBg: 'Sposta foto',
+      resetFrame: 'Reimposta',
+      doneLock: 'Fatto e blocca',
+      hudHint: 'Trascina o frecce per allineare · Pizzica o rotellina per scalare',
+      dropHint: 'Rilascia l’immagine per usarla come sfondo',
+      toastApplied: 'Sfondo reale applicato',
+      toastSessionOnly: 'Sfondo applicato per questa sessione',
+      toastLocked: 'Inquadratura bloccata',
+      toastRemoved: 'Sfondo studio ripristinato',
+      toastBadFile: 'Seleziona un file immagine valido'
+    },
+    ru: {
+      secTitle: 'Фоновая среда',
+      modeStudio: 'Студия',
+      modeReal: 'Моё фото',
+      pickPhoto: 'Выбрать фото',
+      takePhoto: 'Сделать фото',
+      adjustFrame: 'Настроить кадр',
+      removePhoto: 'Удалить фото',
+      blurLabel: 'Размытие фона',
+      sizeLabel: 'Размер',
+      targetObj: 'Двигать объект',
+      targetBg: 'Двигать фото',
+      resetFrame: 'Сброс',
+      doneLock: 'Готово и закрепить',
+      hudHint: 'Перетащите или стрелками выровняйте · Щипок или колесо для масштаба',
+      dropHint: 'Перетащите изображение сюда для установки фона',
+      toastApplied: 'Реальный фон применён',
+      toastSessionOnly: 'Фон применён на текущий сеанс',
+      toastLocked: 'Кадр закреплён',
+      toastRemoved: 'Студийный фон восстановлен',
+      toastBadFile: 'Выберите корректный файл изображения'
+    },
+    tr: {
+      secTitle: 'Arka plan ortamı',
+      modeStudio: 'Stüdyo',
+      modeReal: 'Gerçek fotoğrafım',
+      pickPhoto: 'Fotoğraf seç',
+      takePhoto: 'Fotoğraf çek',
+      adjustFrame: 'Konumu ayarla',
+      removePhoto: 'Fotoğrafı kaldır',
+      blurLabel: 'Alan derinliği',
+      sizeLabel: 'Boyut',
+      targetObj: 'Nesneyi taşı',
+      targetBg: 'Fotoğrafı taşı',
+      resetFrame: 'Sıfırla',
+      doneLock: 'Tamam ve kilitle',
+      hudHint: 'Masaya hizalamak için sürükleyin veya ok tuşlarını kullanın',
+      dropHint: 'Arka plan yapmak için görseli bırakın',
+      toastApplied: 'Gerçek arka plan uygulandı',
+      toastSessionOnly: 'Arka plan bu oturum için uygulandı',
+      toastLocked: 'Konum kilitlendi',
+      toastRemoved: 'Stüdyo arka planına dönüldü',
+      toastBadFile: 'Lütfen geçerli bir görsel seçin'
+    },
+    ar: {
+      secTitle: 'بيئة الخلفية',
+      modeStudio: 'خلفية الاستوديو',
+      modeReal: 'صورتي الواقعية',
+      pickPhoto: 'اختيار صورة',
+      takePhoto: 'التقاط صورة',
+      adjustFrame: 'ضبط الموضع',
+      removePhoto: 'إزالة الصورة',
+      blurLabel: 'تمويه العمق',
+      sizeLabel: 'حجم المجسم',
+      targetObj: 'تحريك المجسم',
+      targetBg: 'تحريك الصورة',
+      resetFrame: 'إعادة الضبط',
+      doneLock: 'تم وتثبيت',
+      hudHint: 'اسحب أو استخدم الأسهم للمحاذاة · قرّب بإصبعين أو بعجلة الفأرة لتغيير الحجم',
+      dropHint: 'أفلت الصورة لتعيينها خلفية واقعية',
+      toastApplied: 'تم تطبيق الخلفية الواقعية',
+      toastSessionOnly: 'تم تطبيق الخلفية لهذه الجلسة فقط',
+      toastLocked: 'تم تثبيت الموضع',
+      toastRemoved: 'تمت استعادة خلفية الاستوديو',
+      toastBadFile: 'يرجى اختيار ملف صورة صالح'
+    },
+    hi: {
+      secTitle: 'पृष्ठभूमि वातावरण',
+      modeStudio: 'स्टूडियो',
+      modeReal: 'मेरी असली फ़ोटो',
+      pickPhoto: 'फ़ोटो चुनें',
+      takePhoto: 'फ़ोटो लें',
+      adjustFrame: 'स्थिति सेट करें',
+      removePhoto: 'फ़ोटो हटाएँ',
+      blurLabel: 'पृष्ठभूमि धुंधलापन',
+      sizeLabel: 'आकार',
+      targetObj: 'वस्तु खिसकाएँ',
+      targetBg: 'फ़ोटो खिसकाएँ',
+      resetFrame: 'रीसेट',
+      doneLock: 'पूर्ण व लॉक',
+      hudHint: 'मेज़ से मिलाने के लिए खींचें या तीर कुंजी दबाएँ · ज़ूम के लिए पिंच या स्क्रॉल करें',
+      dropHint: 'पृष्ठभूमि बनाने के लिए चित्र यहाँ छोड़ें',
+      toastApplied: 'वास्तविक पृष्ठभूमि लागू हो गई',
+      toastSessionOnly: 'पृष्ठभूमि इस सत्र के लिए लागू है',
+      toastLocked: 'स्थिति लॉक हो गई',
+      toastRemoved: 'स्टूडियो पृष्ठभूमि बहाल हुई',
+      toastBadFile: 'कृपया सही चित्र फ़ाइल चुनें'
+    },
+    bn: {
+      secTitle: 'পটভূমি পরিবেশ',
+      modeStudio: 'স্টুডিও',
+      modeReal: 'আমার বাস্তব ছবি',
+      pickPhoto: 'ছবি বাছুন',
+      takePhoto: 'ছবি তুলুন',
+      adjustFrame: 'অবস্থান সমন্বয়',
+      removePhoto: 'ছবি সরান',
+      blurLabel: 'পটভূমি ব্লার',
+      sizeLabel: 'আকার',
+      targetObj: 'বস্তু সরান',
+      targetBg: 'ছবি সরান',
+      resetFrame: 'রিসেট',
+      doneLock: 'সম্পন্ন ও লক',
+      hudHint: 'টেবিলের সাথে মেলাতে টেনে আনুন বা তীর বোতাম চাপুন · জুম করতে পিঞ্চ বা স্ক্রল করুন',
+      dropHint: 'বাস্তব পটভূমি করতে ছবিটি ছাড়ুন',
+      toastApplied: 'বাস্তব পটভূমি প্রয়োগ হয়েছে',
+      toastSessionOnly: 'এই সেশনের জন্য পটভূমি প্রয়োগ হয়েছে',
+      toastLocked: 'অবস্থান লক করা হয়েছে',
+      toastRemoved: 'স্টুডিও পটভূমি ফিরে এসেছে',
+      toastBadFile: 'অনুগ্রহ করে সঠিক ছবির ফাইল বাছুন'
+    },
+    id: {
+      secTitle: 'Lingkungan latar',
+      modeStudio: 'Studio bawaan',
+      modeReal: 'Foto ruang saya',
+      pickPhoto: 'Pilih foto',
+      takePhoto: 'Ambil foto',
+      adjustFrame: 'Atur posisi',
+      removePhoto: 'Hapus foto',
+      blurLabel: 'Blur latar',
+      sizeLabel: 'Ukuran objek',
+      targetObj: 'Geser objek',
+      targetBg: 'Geser foto',
+      resetFrame: 'Atur ulang',
+      doneLock: 'Selesai & kunci',
+      hudHint: 'Geser atau tombol panah agar sejajar meja · Cubit atau gulir untuk ukuran',
+      dropHint: 'Lepaskan gambar untuk dijadikan latar nyata',
+      toastApplied: 'Latar nyata diterapkan',
+      toastSessionOnly: 'Latar diterapkan untuk sesi ini',
+      toastLocked: 'Posisi dikunci',
+      toastRemoved: 'Latar studio dipulihkan',
+      toastBadFile: 'Pilih file gambar yang valid'
+    },
+    vi: {
+      secTitle: 'Môi trường nền',
+      modeStudio: 'Phòng chụp',
+      modeReal: 'Ảnh không gian thật',
+      pickPhoto: 'Chọn ảnh',
+      takePhoto: 'Chụp ảnh',
+      adjustFrame: 'Căn chỉnh bố cục',
+      removePhoto: 'Xóa ảnh',
+      blurLabel: 'Độ mờ hậu cảnh',
+      sizeLabel: 'Kích thước',
+      targetObj: 'Di chuyển vật thể',
+      targetBg: 'Di chuyển ảnh',
+      resetFrame: 'Đặt lại',
+      doneLock: 'Xong & khóa',
+      hudHint: 'Kéo hoặc phím mũi tên để khớp mặt bàn · Chụm hai ngón hoặc cuộn chuột để thu phóng',
+      dropHint: 'Thả ảnh để đặt làm nền thực tế',
+      toastApplied: 'Đã áp dụng nền thực tế',
+      toastSessionOnly: 'Đã áp dụng nền cho phiên hiện tại',
+      toastLocked: 'Đã khóa bố cục',
+      toastRemoved: 'Đã khôi phục nền phòng chụp',
+      toastBadFile: 'Vui lòng chọn tệp hình ảnh hợp lệ'
+    },
+    th: {
+      secTitle: 'สภาพแวดล้อมพื้นหลัง',
+      modeStudio: 'สตูดิโอต้นฉบับ',
+      modeReal: 'ภาพถ่ายสถานที่จริง',
+      pickPhoto: 'เลือกรูปภาพ',
+      takePhoto: 'ถ่ายภาพ',
+      adjustFrame: 'ปรับตำแหน่งวาง',
+      removePhoto: 'ลบรูปภาพ',
+      blurLabel: 'ละลายฉากหลัง',
+      sizeLabel: 'ขนาดชิ้นงาน',
+      targetObj: 'เลื่อนชิ้นงาน',
+      targetBg: 'เลื่อนรูปภาพ',
+      resetFrame: 'รีเซ็ต',
+      doneLock: 'เสร็จสิ้นและล็อก',
+      hudHint: 'ลากหรือใช้ปุ่มลูกศรเพื่อจัดวางบนโต๊ะ · ถ่างนิ้วหรือหมุนล้อเมาส์เพื่อปรับขนาด',
+      dropHint: 'วางรูปภาพเพื่อใช้เป็นพื้นหลังจริง',
+      toastApplied: 'ใช้พื้นหลังสถานที่จริงแล้ว',
+      toastSessionOnly: 'ใช้พื้นหลังสำหรับเซสชันนี้แล้ว',
+      toastLocked: 'ล็อกตำแหน่งเรียบร้อย',
+      toastRemoved: 'คืนค่าพื้นหลังสตูดิโอแล้ว',
+      toastBadFile: 'กรุณาเลือกไฟล์รูปภาพที่ถูกต้อง'
+    }
+  };
+
+  function resolveLang(raw) {
+    const tag = String(raw || document.documentElement.lang || 'en').trim();
+    if (I18N[tag]) return tag;
+    const lower = tag.toLowerCase().replaceAll('_', '-');
+    if (lower.startsWith('zh')) {
+      return (lower.includes('hant') || lower.includes('tw') || lower.includes('hk') || lower.includes('mo'))
+        ? 'zh-TW' : 'zh-CN';
+    }
+    const base = lower.split('-')[0];
+    return I18N[base] ? base : 'en';
+  }
+
+  function defaultPose() {
+    return { bgX: 0, bgY: 0, bgScale: 1, objX: 0, objY: 0, objScale: 1 };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function cleanPose(p) {
+    if (!p || typeof p !== 'object') return defaultPose();
+    return {
+      bgX: clamp(Number(p.bgX) || 0, -1, 1),
+      bgY: clamp(Number(p.bgY) || 0, -1, 1),
+      bgScale: clamp(Number(p.bgScale) || 1, 1.0, 3.2),
+      objX: clamp(Number(p.objX) || 0, -0.45, 0.45),
+      objY: clamp(Number(p.objY) || 0, -0.45, 0.45),
+      objScale: clamp(Number(p.objScale) || 1, 0.52, 1.48)
+    };
+  }
+
+  function releaseCanvas(c) {
+    if (!c) return;
+    try { c.width = 0; c.height = 0; } catch {}
+  }
+
+  const STYLE_CSS = `
+.rb-section {
+  margin: 10px 0 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink, #1d1c1a) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink, #1d1c1a) 12%, transparent);
+}
+.rb-title {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--ink-muted, var(--muted, #55524d));
+  letter-spacing: 0.01em;
+}
+.rb-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.rb-btn, .rb-seg-btn {
+  min-height: 44px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--ink, #1d1c1a) 15%, transparent);
+  background: var(--surface, var(--panel, var(--bg, rgba(255,255,255,0.84))));
+  color: var(--ink, #1d1c1a);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 560;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.rb-seg-btn[aria-checked="true"] {
+  background: var(--ink, #1d1c1a);
+  color: var(--surface, var(--panel, var(--bg, #faf8f5)));
+  border-color: var(--ink, #1d1c1a);
+}
+.rb-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.rb-actions.rb-single-pick > .rb-pick-span {
+  grid-column: 1 / -1;
+}
+.rb-btn-danger {
+  color: color-mix(in srgb, #e03a3c 76%, var(--ink, #1d1c1a));
+}
+.rb-btn:focus-visible, .rb-seg-btn:focus-visible {
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+.rb-hud-btn:focus-visible, .rb-slider:focus-visible {
+  outline: 3px solid #f7d97e;
+  outline-offset: 2px;
+}
+.rb-capture {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  touch-action: none;
+  cursor: grab;
+  background: transparent;
+}
+.rb-capture:active {
+  cursor: grabbing;
+}
+.rb-hud {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  transform: translateX(-50%);
+  z-index: 65;
+  width: min(460px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(24, 24, 26, 0.86);
+  color: #f7f5f0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: opacity 0.14s ease;
+}
+.rb-hud.is-dragging {
+  opacity: 0.14;
+  pointer-events: none;
+}
+.rb-hud[hidden], .rb-capture[hidden], .rb-drop[hidden], .rb-dom-bg[hidden], .rb-btn[hidden] {
+  display: none !important;
+}
+.rb-hud-hint {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: rgba(247, 245, 240, 0.84);
+  text-align: center;
+}
+.rb-hud-targets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.rb-hud-btn {
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f7f5f0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-hud-btn[aria-pressed="true"] {
+  background: #f7f5f0;
+  color: #18181a;
+  border-color: #f7f5f0;
+}
+.rb-hud-btn.rb-primary {
+  background: #e8c468;
+  color: #1b170e;
+  border-color: #e8c468;
+}
+.rb-hud-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.rb-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 0.76rem;
+  color: rgba(247, 245, 240, 0.88);
+}
+.rb-slider {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  background: transparent;
+  accent-color: #e8c468;
+  cursor: pointer;
+}
+.rb-hud-foot {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 8px;
+}
+.rb-drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 70;
+  border-radius: 20px;
+  border: 2.5px dashed rgba(255, 255, 255, 0.88);
+  background: rgba(20, 22, 26, 0.42);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.02rem;
+  font-weight: 650;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.rb-dom-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #141414;
+}
+.rb-dom-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+html.rb-dom-active, html.rb-dom-active body {
+  background: transparent !important;
+}
+html[data-rb-tone="dark"] #chrome #appTitle,
+html[data-rb-tone="dark"] #chrome .meta-line,
+html[data-rb-tone="dark"] .topbar #appTitle,
+html[data-rb-tone="dark"] .topbar .release-stamp {
+  color: #f6f4ef !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88), 0 0 14px rgba(0, 0, 0, 0.68) !important;
+}
+html[data-rb-tone="light"] #chrome #appTitle,
+html[data-rb-tone="light"] #chrome .meta-line,
+html[data-rb-tone="light"] .topbar #appTitle,
+html[data-rb-tone="light"] .topbar .release-stamp {
+  color: #18191b !important;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.96), 0 0 14px rgba(255, 255, 255, 0.85) !important;
+}
+@media (max-width: 420px) {
+  .rb-hud-sliders {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (max-height: 500px) {
+  .rb-hud {
+    padding: 8px 12px;
+    bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+  .rb-hud-hint {
+    margin-bottom: 4px;
+    font-size: 0.72rem;
+  }
+  .rb-hud-sliders {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+}
+`;
+
+  function injectStyles() {
+    if (document.getElementById('realBackdropStyle')) return;
+    const style = document.createElement('style');
+    style.id = 'realBackdropStyle';
+    style.textContent = STYLE_CSS;
+    document.head.appendChild(style);
+  }
+
+  // Storage helpers strictly use direct localStorage.getItem/setItem/removeItem and indexedDB.open
+  // calls inside try/catch so tools/history.mjs archive isolation rewrites every call cleanly.
+  function readConfig(cfgKey) {
+    try {
+      const raw = localStorage.getItem(cfgKey);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      return {
+        v: 1,
+        enabled: Boolean(parsed.enabled),
+        blur: clamp(Number.isFinite(Number(parsed.blur)) ? Number(parsed.blur) : 0.22, 0, 1),
+        portrait: cleanPose(parsed.portrait),
+        landscape: cleanPose(parsed.landscape)
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function writeConfig(cfgKey, state) {
+    try {
+      localStorage.setItem(cfgKey, JSON.stringify({
+        v: 1,
+        enabled: Boolean(state.enabled),
+        blur: clamp(state.blur, 0, 1),
+        portrait: cleanPose(state.portrait),
+        landscape: cleanPose(state.landscape)
+      }));
+    } catch {}
+  }
+
+  function openPhotoDB(dbName) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const done = (fn, val) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(val);
+      };
+      const timer = setTimeout(() => done(reject, Error('idb timeout')), 1800);
+      let req;
+      try {
+        req = indexedDB.open(dbName, 1);
+      } catch (err) {
+        done(reject, err);
+        return;
+      }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('photo')) {
+          db.createObjectStore('photo');
+        }
+      };
+      req.onblocked = () => done(reject, Error('idb blocked'));
+      req.onsuccess = () => done(resolve, req.result);
+      req.onerror = () => done(reject, req.error || Error('idb error'));
+    });
+  }
+
+  async function loadPhotoBlob(dbName) {
+    const db = await openPhotoDB(dbName);
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction('photo', 'readonly');
+        const req = tx.objectStore('photo').get('current');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+        tx.oncomplete = () => { try { db.close(); } catch {} };
+        tx.onerror = () => { try { db.close(); } catch {} };
+      } catch (err) {
+        try { db.close(); } catch {}
+        reject(err);
+      }
+    });
+  }
+
+  async function savePhotoBlob(dbName, blob) {
+    const db = await openPhotoDB(dbName);
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction('photo', 'readwrite');
+        tx.objectStore('photo').put(blob, 'current');
+        tx.oncomplete = () => { try { db.close(); } catch {} resolve(true); };
+        tx.onerror = () => { const e = tx.error; try { db.close(); } catch {} reject(e || Error('put failed')); };
+      } catch (err) {
+        try { db.close(); } catch {}
+        reject(err);
+      }
+    });
+  }
+
+  async function deletePhotoBlob(dbName) {
+    const db = await openPhotoDB(dbName);
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction('photo', 'readwrite');
+        tx.objectStore('photo').delete('current');
+        tx.oncomplete = () => { try { db.close(); } catch {} resolve(true); };
+        tx.onerror = () => { try { db.close(); } catch {} resolve(false); };
+      } catch {
+        try { db.close(); } catch {}
+        resolve(false);
+      }
+    });
+  }
+
+  async function decodeImageSource(blob) {
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+        return { source: bmp, width: bmp.width, height: bmp.height, close: () => { try { bmp.close(); } catch {} } };
+      } catch {
+        try {
+          const bmp = await createImageBitmap(blob);
+          return { source: bmp, width: bmp.width, height: bmp.height, close: () => { try { bmp.close(); } catch {} } };
+        } catch {}
+      }
+    }
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(Error('empty image')); return; }
+        resolve({ source: img, width: w, height: h, close: () => {} });
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(Error('decode failed'));
+      };
+      img.src = url;
+    });
+  }
+
+  function buildBlurAndStats(sharpCanvas) {
+    const ratio = sharpCanvas.width / Math.max(1, sharpCanvas.height);
+    const bw = ratio >= 1 ? BLUR_SIDE : Math.max(64, Math.round(BLUR_SIDE * ratio));
+    const bh = ratio >= 1 ? Math.max(64, Math.round(BLUR_SIDE / ratio)) : BLUR_SIDE;
+
+    const c1 = document.createElement('canvas');
+    c1.width = bw;
+    c1.height = bh;
+    const g1 = c1.getContext('2d');
+
+    const c2 = document.createElement('canvas');
+    c2.width = Math.max(32, Math.round(bw * 0.45));
+    c2.height = Math.max(32, Math.round(bh * 0.45));
+    const g2 = c2.getContext('2d');
+
+    g1.drawImage(sharpCanvas, 0, 0, bw, bh);
+    for (let pass = 0; pass < 3; pass++) {
+      if ('filter' in g2) g2.filter = 'blur(4px)';
+      g2.clearRect(0, 0, c2.width, c2.height);
+      g2.drawImage(c1, 0, 0, c2.width, c2.height);
+      if ('filter' in g1) g1.filter = 'blur(6px)';
+      g1.clearRect(0, 0, bw, bh);
+      g1.drawImage(c2, 0, 0, bw, bh);
+    }
+    if ('filter' in g1) g1.filter = 'none';
+    releaseCanvas(c2);
+
+    const sw = 16, sh = 16;
+    const sc = document.createElement('canvas');
+    sc.width = sw;
+    sc.height = sh;
+    const sg = sc.getContext('2d');
+    sg.drawImage(c1, 0, 0, sw, sh);
+    const data = sg.getImageData(0, 0, sw, sh).data;
+    releaseCanvas(sc);
+
+    let rAll = 0, gAll = 0, bAll = 0;
+    let rTop = 0, gTop = 0, bTop = 0, nTop = 0;
+    let rBot = 0, gBot = 0, bBot = 0, nBot = 0;
+    const total = sw * sh;
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        const idx = (y * sw + x) * 4;
+        const r = data[idx] / 255;
+        const g = data[idx + 1] / 255;
+        const b = data[idx + 2] / 255;
+        rAll += r; gAll += g; bAll += b;
+        if (y < sh >> 1) {
+          rTop += r; gTop += g; bTop += b; nTop++;
+        } else {
+          rBot += r; gBot += g; bBot += b; nBot++;
+        }
+      }
+    }
+    const avg = [rAll / total, gAll / total, bAll / total];
+    const top = [rTop / Math.max(1, nTop), gTop / Math.max(1, nTop), bTop / Math.max(1, nTop)];
+    const bot = [rBot / Math.max(1, nBot), gBot / Math.max(1, nBot), bBot / Math.max(1, nBot)];
+    const luma = 0.2126 * avg[0] + 0.7152 * avg[1] + 0.0722 * avg[2];
+    const topLuma = 0.2126 * top[0] + 0.7152 * top[1] + 0.0722 * top[2];
+
+    return { blurCanvas: c1, stats: { avg, top, bot, luma, topLuma } };
+  }
+
+  function canvasToJpegBlob(canvas) {
+    return new Promise(resolve => {
+      if (!canvas || !canvas.width || typeof canvas.toBlob !== 'function') {
+        resolve(null);
+        return;
+      }
+      canvas.toBlob(b => resolve(b), 'image/jpeg', 0.86);
+    });
+  }
+
+  // Pure math helper (exported on createRealBackdrop.mathTest for unit round-trip verification)
+  function mapClientToObject(clientX, clientY, r, pose, mode, pivotY, vw, vh) {
+    const s = pose.objScale;
+    if (mode === 'dom') {
+      // r is the ALREADY CSS-transformed bounding client rect of stageEl:
+      // CSS transformOrigin: (0.5 * W0, pivotY * H0), transform: translate3d(tx, ty, 0) scale(s)
+      const tx = pose.objX * vw;
+      const ty = pose.objY * vh;
+      const w0 = r.width / Math.max(1e-4, s);
+      const h0 = r.height / Math.max(1e-4, s);
+      const l0 = r.left - tx - 0.5 * w0 * (1 - s);
+      const t0 = r.top - ty - pivotY * h0 * (1 - s);
+      const u = (clientX - r.left) / Math.max(1e-4, r.width);
+      const v = (clientY - r.top) / Math.max(1e-4, r.height);
+      return [l0 + u * w0, t0 + v * h0];
+    }
+    const cx = r.left + r.width * (0.5 + pose.objX);
+    const cy = r.top + r.height * (pivotY + pose.objY);
+    const ox = r.left + r.width * 0.5 + (clientX - cx) / s;
+    const oy = r.top + r.height * pivotY + (clientY - cy) / s;
+    return [ox, oy];
+  }
+
+  function mapObjectToScreen(sx, sy, viewW, viewH, pose, pivotY) {
+    const dx = viewW * (0.5 + pose.objX) + (sx - viewW * 0.5) * pose.objScale;
+    const dy = viewH * (pivotY + pose.objY) + (sy - viewH * pivotY) * pose.objScale;
+    return [dx, dy, pose.objScale];
+  }
+
+  function createRealBackdrop(options = {}) {
+    const slug = String(options.slug || 'webapp').trim();
+    const mode = options.mode === 'dom' ? 'dom' : 'webgl';
+    const anchor = options.anchor === 'top' ? 'top' : 'desk';
+    const dialog = options.dialog || document.getElementById('helpDialog');
+    const stageEl = options.stageEl || document.getElementById('stage');
+    const onChange = typeof options.onChange === 'function' ? options.onChange : () => {};
+    const showToast = typeof options.showToast === 'function' ? options.showToast : () => {};
+    const onEnterFraming = typeof options.onEnterFraming === 'function' ? options.onEnterFraming : () => {};
+    const onExitFraming = typeof options.onExitFraming === 'function' ? options.onExitFraming : () => {};
+
+    const cfgKey = slug + '.backdropCfg';
+    const dbName = slug + '.backdropDB';
+    const hasMobileCamera = Boolean(('ontouchstart' in window) || (navigator.maxTouchPoints > 0));
+
+    injectStyles();
+
+    const saved = readConfig(cfgKey);
+    let opSeq = 0;
+    let preFramingFocus = null;
+
+    const state = {
+      enabled: saved ? saved.enabled : false,
+      hasPhoto: false,
+      blur: saved ? saved.blur : 0.22,
+      portrait: saved ? saved.portrait : defaultPose(),
+      landscape: saved ? saved.landscape : defaultPose(),
+      framing: false,
+      dragTarget: 'obj', // 'obj' | 'bg'
+      imgW: 1,
+      imgH: 1,
+      sharpCanvas: null,
+      blurCanvas: null,
+      stats: { avg: [0.55, 0.53, 0.50], top: [0.64, 0.65, 0.67], bot: [0.46, 0.42, 0.37], luma: 0.53, topLuma: 0.65 },
+      texVersion: 0
+    };
+
+    function getPivotY() {
+      return mode === 'dom' ? (anchor === 'top' ? 0.08 : 0.68) : 0.5;
+    }
+
+    function isPortraitViewport() {
+      return (window.innerHeight || 800) > (window.innerWidth || 1280);
+    }
+
+    function currentPose() {
+      return isPortraitViewport() ? state.portrait : state.landscape;
+    }
+
+    function isActive() {
+      return Boolean(state.enabled && state.hasPhoto && state.sharpCanvas);
+    }
+
+    function t(key) {
+      const code = resolveLang();
+      return (I18N[code] && I18N[code][key]) || I18N.en[key] || key;
+    }
+
+    // --- Hidden file inputs ---
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.hidden = true;
+
+    const cameraInput = document.createElement('input');
+    cameraInput.type = 'file';
+    cameraInput.accept = 'image/*';
+    cameraInput.setAttribute('capture', 'environment');
+    cameraInput.hidden = true;
+
+    document.body.append(fileInput, cameraInput);
+
+    // --- Inject section inside #helpDialog ---
+    const section = document.createElement('section');
+    section.id = 'realBackdropSection';
+    section.className = 'rb-section';
+
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'rb-title';
+
+    const segWrap = document.createElement('div');
+    segWrap.className = 'rb-seg';
+    segWrap.setAttribute('role', 'radiogroup');
+
+    const btnStudio = document.createElement('button');
+    btnStudio.type = 'button';
+    btnStudio.className = 'rb-seg-btn';
+    btnStudio.setAttribute('role', 'radio');
+
+    const btnReal = document.createElement('button');
+    btnReal.type = 'button';
+    btnReal.className = 'rb-seg-btn';
+    btnReal.setAttribute('role', 'radio');
+
+    segWrap.append(btnStudio, btnReal);
+
+    const actWrap = document.createElement('div');
+    actWrap.className = hasMobileCamera ? 'rb-actions' : 'rb-actions rb-single-pick';
+
+    const btnPick = document.createElement('button');
+    btnPick.type = 'button';
+    btnPick.className = hasMobileCamera ? 'rb-btn' : 'rb-btn rb-pick-span';
+
+    const btnCam = document.createElement('button');
+    btnCam.type = 'button';
+    btnCam.className = 'rb-btn';
+    btnCam.hidden = !hasMobileCamera;
+
+    const btnAdjust = document.createElement('button');
+    btnAdjust.type = 'button';
+    btnAdjust.className = 'rb-btn';
+
+    const btnRemove = document.createElement('button');
+    btnRemove.type = 'button';
+    btnRemove.className = 'rb-btn rb-btn-danger';
+
+    actWrap.append(btnPick, btnCam, btnAdjust, btnRemove);
+    section.append(titleEl, segWrap, actWrap);
+
+    if (dialog) {
+      const anchorNode = dialog.querySelector('.lang-row') ||
+        dialog.querySelector('#share') ||
+        dialog.querySelector('.guide-box') ||
+        dialog.querySelector('footer');
+      if (anchorNode && anchorNode.parentNode === dialog) {
+        dialog.insertBefore(section, anchorNode);
+      } else if (anchorNode && anchorNode.parentNode) {
+        anchorNode.parentNode.insertBefore(section, anchorNode);
+      } else {
+        dialog.appendChild(section);
+      }
+    }
+
+    // --- Framing Capture Overlay & Bottom HUD ---
+    const captureLayer = document.createElement('div');
+    captureLayer.className = 'rb-capture';
+    captureLayer.hidden = true;
+
+    const hud = document.createElement('aside');
+    hud.className = 'rb-hud';
+    hud.setAttribute('role', 'dialog');
+    hud.setAttribute('aria-modal', 'false');
+    hud.hidden = true;
+
+    const hudHint = document.createElement('p');
+    hudHint.className = 'rb-hud-hint';
+
+    const hudTargets = document.createElement('div');
+    hudTargets.className = 'rb-hud-targets';
+
+    const btnTargetObj = document.createElement('button');
+    btnTargetObj.type = 'button';
+    btnTargetObj.className = 'rb-hud-btn';
+
+    const btnTargetBg = document.createElement('button');
+    btnTargetBg.type = 'button';
+    btnTargetBg.className = 'rb-hud-btn';
+
+    hudTargets.append(btnTargetObj, btnTargetBg);
+
+    const hudSliders = document.createElement('div');
+    hudSliders.className = 'rb-hud-sliders';
+
+    const blurWrap = document.createElement('label');
+    blurWrap.className = 'rb-slider-wrap';
+    const blurSpan = document.createElement('span');
+    const blurInput = document.createElement('input');
+    blurInput.type = 'range';
+    blurInput.className = 'rb-slider';
+    blurInput.min = '0';
+    blurInput.max = '100';
+    blurInput.step = '1';
+    blurWrap.append(blurSpan, blurInput);
+
+    const sizeWrap = document.createElement('label');
+    sizeWrap.className = 'rb-slider-wrap';
+    const sizeSpan = document.createElement('span');
+    const sizeInput = document.createElement('input');
+    sizeInput.type = 'range';
+    sizeInput.className = 'rb-slider';
+    sizeInput.min = '55';
+    sizeInput.max = '145';
+    sizeInput.step = '1';
+    sizeWrap.append(sizeSpan, sizeInput);
+
+    hudSliders.append(blurWrap, sizeWrap);
+
+    const hudFoot = document.createElement('div');
+    hudFoot.className = 'rb-hud-foot';
+
+    const btnReset = document.createElement('button');
+    btnReset.type = 'button';
+    btnReset.className = 'rb-hud-btn';
+
+    const btnDone = document.createElement('button');
+    btnDone.type = 'button';
+    btnDone.className = 'rb-hud-btn rb-primary';
+
+    hudFoot.append(btnReset, btnDone);
+    hud.append(hudHint, hudTargets, hudSliders, hudFoot);
+
+    const hudFocusOrder = [btnTargetObj, btnTargetBg, blurInput, sizeInput, btnReset, btnDone];
+
+    const dropOverlay = document.createElement('div');
+    dropOverlay.className = 'rb-drop';
+    dropOverlay.hidden = true;
+
+    // --- DOM Backdrop Layer (for SVG / Canvas 2D serene object apps) ---
+    let domBgWrap = null;
+    let domBgCanvas = null;
+    if (mode === 'dom') {
+      domBgWrap = document.createElement('div');
+      domBgWrap.className = 'rb-dom-bg';
+      domBgWrap.hidden = true;
+      domBgCanvas = document.createElement('canvas');
+      domBgCanvas.className = 'rb-dom-canvas';
+      domBgWrap.appendChild(domBgCanvas);
+      document.body.prepend(domBgWrap);
+    }
+
+    document.body.append(captureLayer, hud, dropOverlay);
+
+    function syncTopTone() {
+      if (isActive()) {
+        const topLuma = Number.isFinite(state.stats.topLuma) ? state.stats.topLuma : state.stats.luma;
+        document.documentElement.dataset.rbTone = topLuma < 0.48 ? 'dark' : 'light';
+      } else {
+        delete document.documentElement.dataset.rbTone;
+      }
+    }
+
+    function syncUI() {
+      const active = isActive();
+      syncTopTone();
+
+      titleEl.textContent = t('secTitle');
+      segWrap.setAttribute('aria-label', t('secTitle'));
+      hud.setAttribute('aria-label', t('adjustFrame'));
+
+      btnStudio.textContent = t('modeStudio');
+      btnReal.textContent = t('modeReal');
+      btnStudio.setAttribute('aria-checked', active ? 'false' : 'true');
+      btnReal.setAttribute('aria-checked', active ? 'true' : 'false');
+      btnStudio.tabIndex = active ? -1 : 0;
+      btnReal.tabIndex = active ? 0 : -1;
+
+      btnPick.textContent = t('pickPhoto');
+      btnCam.textContent = t('takePhoto');
+      btnAdjust.textContent = t('adjustFrame');
+      btnRemove.textContent = t('removePhoto');
+
+      btnCam.hidden = !hasMobileCamera;
+      btnAdjust.hidden = !state.hasPhoto;
+      btnRemove.hidden = !state.hasPhoto;
+
+      hudHint.textContent = t('hudHint');
+      btnTargetObj.textContent = t('targetObj');
+      btnTargetBg.textContent = t('targetBg');
+      btnTargetObj.setAttribute('aria-pressed', state.dragTarget === 'obj' ? 'true' : 'false');
+      btnTargetBg.setAttribute('aria-pressed', state.dragTarget === 'bg' ? 'true' : 'false');
+
+      blurSpan.textContent = t('blurLabel');
+      sizeSpan.textContent = t('sizeLabel');
+      blurInput.value = String(Math.round(state.blur * 100));
+      sizeInput.value = String(Math.round(currentPose().objScale * 100));
+
+      btnReset.textContent = t('resetFrame');
+      btnDone.textContent = t('doneLock');
+      dropOverlay.textContent = t('dropHint');
+
+      if (mode === 'dom') renderDomBackdrop();
+    }
+
+    // Strict cover-fit UV rectangle: zero overscroll beyond cover overflow so black/clamped edges never appear!
+    function computeBgRect(viewW, viewH) {
+      const vw = Math.max(1, viewW);
+      const vh = Math.max(1, viewH);
+      const iw = Math.max(1, state.imgW);
+      const ih = Math.max(1, state.imgH);
+      const pose = currentPose();
+      const viewAspect = vw / vh;
+      const imgAspect = iw / ih;
+      let baseW, baseH;
+      if (viewAspect > imgAspect) {
+        baseW = vw;
+        baseH = vw / imgAspect;
+      } else {
+        baseH = vh;
+        baseW = vh * imgAspect;
+      }
+      const drawW = baseW * pose.bgScale;
+      const drawH = baseH * pose.bgScale;
+      const maxShiftX = Math.max(0, (drawW - vw) * 0.5);
+      const maxShiftY = Math.max(0, (drawH - vh) * 0.5);
+      const cx = vw * 0.5 + pose.bgX * maxShiftX;
+      const cy = vh * 0.5 + pose.bgY * maxShiftY;
+      return {
+        x: cx - drawW * 0.5,
+        y: cy - drawH * 0.5,
+        w: drawW,
+        h: drawH
+      };
+    }
+
+    function draw2DBackground(ctx, viewW, viewH, withShadow = true) {
+      if (!isActive() || !ctx) return false;
+      const rect = computeBgRect(viewW, viewH);
+      ctx.save();
+      if (state.blur < 0.96) {
+        ctx.drawImage(state.sharpCanvas, rect.x, rect.y, rect.w, rect.h);
+      }
+      if (state.blur > 0.01 && state.blurCanvas) {
+        ctx.globalAlpha = clamp(state.blur * 1.04, 0, 1);
+        ctx.drawImage(state.blurCanvas, rect.x, rect.y, rect.w, rect.h);
+        ctx.globalAlpha = 1;
+      }
+      if (withShadow) {
+        const pose = currentPose();
+        const sx = viewW * (0.5 + pose.objX);
+        const sy = anchor === 'top'
+          ? viewH * (0.12 + pose.objY)
+          : viewH * (0.76 + pose.objY);
+        const rx = Math.max(48, Math.min(viewW, viewH) * 0.28 * pose.objScale);
+        const ry = anchor === 'top' ? rx * 0.45 : rx * 0.17;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.scale(1, ry / rx);
+        const grad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
+        const alpha = anchor === 'top' ? 0.16 : 0.36;
+        grad.addColorStop(0, 'rgba(10, 10, 12, ' + alpha + ')');
+        grad.addColorStop(0.55, 'rgba(10, 10, 12, ' + (alpha * 0.42).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(10, 10, 12, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      return true;
+    }
+
+    function renderDomBackdrop() {
+      if (mode !== 'dom' || !domBgWrap || !domBgCanvas) return;
+      const active = isActive();
+      domBgWrap.hidden = !active;
+      document.documentElement.classList.toggle('rb-dom-active', active);
+      if (stageEl) {
+        if (active) {
+          const pose = currentPose();
+          const vw = window.innerWidth || 1280;
+          const vh = window.innerHeight || 800;
+          const tx = (pose.objX * vw).toFixed(2);
+          const ty = (pose.objY * vh).toFixed(2);
+          const pyPct = (getPivotY() * 100).toFixed(0);
+          stageEl.style.transformOrigin = `50% ${pyPct}%`;
+          stageEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pose.objScale.toFixed(4)})`;
+        } else {
+          stageEl.style.transform = '';
+          stageEl.style.transformOrigin = '';
+        }
+      }
+      if (!active) {
+        if (domBgCanvas.width > 1 || domBgCanvas.height > 1) {
+          domBgCanvas.width = 1;
+          domBgCanvas.height = 1;
+        }
+        return;
+      }
+      const vw = Math.max(1, window.innerWidth || 1280);
+      const vh = Math.max(1, window.innerHeight || 800);
+      const maxDprByArea = Math.sqrt(MAX_DOM_CANVAS_PIXELS / (vw * vh));
+      const dpr = Math.min(2, window.devicePixelRatio || 1, maxDprByArea);
+      const cw = Math.max(1, Math.min(3840, Math.round(vw * dpr)));
+      const ch = Math.max(1, Math.min(3840, Math.round(vh * dpr)));
+      if (domBgCanvas.width !== cw || domBgCanvas.height !== ch) {
+        domBgCanvas.width = cw;
+        domBgCanvas.height = ch;
+      }
+      const ctx = domBgCanvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(cw / vw, 0, 0, ch / vh, 0, 0);
+      ctx.clearRect(0, 0, vw, vh);
+      draw2DBackground(ctx, vw, vh, Boolean(options.domContactShadow !== false));
+    }
+
+    async function applyPhotoBlob(blob, persist = true) {
+      if (!blob || (blob.type && !blob.type.startsWith('image/'))) {
+        showToast(t('toastBadFile'));
+        return false;
+      }
+      const mySeq = ++opSeq;
+      let decoded;
+      try {
+        decoded = await decodeImageSource(blob);
+      } catch {
+        if (mySeq === opSeq) showToast(t('toastBadFile'));
+        return false;
+      }
+      if (mySeq !== opSeq) {
+        decoded.close();
+        return false;
+      }
+      const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(decoded.width, decoded.height));
+      const tw = Math.max(16, Math.round(decoded.width * scale));
+      const th = Math.max(16, Math.round(decoded.height * scale));
+      const sharp = document.createElement('canvas');
+      sharp.width = tw;
+      sharp.height = th;
+      const sctx = sharp.getContext('2d');
+      sctx.drawImage(decoded.source, 0, 0, tw, th);
+      decoded.close();
+
+      const { blurCanvas, stats } = buildBlurAndStats(sharp);
+
+      // Release previous offscreen canvas buffers immediately
+      const prevSharp = state.sharpCanvas;
+      const prevBlur = state.blurCanvas;
+
+      state.sharpCanvas = sharp;
+      state.blurCanvas = blurCanvas;
+      state.imgW = tw;
+      state.imgH = th;
+      state.stats = stats;
+      state.hasPhoto = true;
+      state.enabled = true;
+      state.texVersion++;
+
+      releaseCanvas(prevSharp);
+      releaseCanvas(prevBlur);
+
+      // Render immediately before awaiting async JPEG/IndexedDB storage!
+      writeConfig(cfgKey, state);
+      syncUI();
+      onChange();
+
+      if (persist) {
+        const jpeg = await canvasToJpegBlob(sharp);
+        if (mySeq !== opSeq) return true;
+        let savedOk = false;
+        if (jpeg) {
+          try {
+            await savePhotoBlob(dbName, jpeg);
+            savedOk = true;
+          } catch {}
+        }
+        if (mySeq === opSeq) {
+          showToast(savedOk ? t('toastApplied') : t('toastSessionOnly'));
+        }
+      }
+      return true;
+    }
+
+    function enterFraming() {
+      if (!isActive()) return;
+      preFramingFocus = document.activeElement;
+      if (dialog && dialog.open) dialog.close();
+      state.framing = true;
+      hud.classList.remove('is-dragging');
+      captureLayer.hidden = false;
+      hud.hidden = false;
+      syncUI();
+      onEnterFraming();
+      onChange();
+      btnDone.focus({ preventScroll: true });
+    }
+
+    function exitFraming(announce = true) {
+      if (!state.framing) return;
+      const hadHudFocus = hud.contains(document.activeElement);
+      state.framing = false;
+      pts.clear();
+      hud.classList.remove('is-dragging');
+      captureLayer.hidden = true;
+      hud.hidden = true;
+      writeConfig(cfgKey, state);
+      if (hadHudFocus) {
+        try { document.activeElement.blur(); } catch {}
+        const helpBtn = document.getElementById('help');
+        if (preFramingFocus && preFramingFocus !== document.body && document.contains(preFramingFocus) && !dialog?.contains(preFramingFocus)) {
+          try { preFramingFocus.focus({ preventScroll: true }); } catch {}
+        } else if (helpBtn && !helpBtn.closest('.is-immersive')) {
+          try { helpBtn.focus({ preventScroll: true }); } catch {}
+        }
+      }
+      preFramingFocus = null;
+      onExitFraming();
+      onChange();
+      if (announce) showToast(t('toastLocked'));
+    }
+
+    // --- UI Event Wiring ---
+    function selectStudioMode() {
+      if (!state.enabled) return;
+      state.enabled = false;
+      writeConfig(cfgKey, state);
+      syncUI();
+      onChange();
+    }
+
+    function selectRealMode() {
+      if (!state.hasPhoto) {
+        fileInput.value = '';
+        fileInput.click();
+        return;
+      }
+      state.enabled = true;
+      writeConfig(cfgKey, state);
+      syncUI();
+      onChange();
+    }
+
+    btnStudio.onclick = selectStudioMode;
+    btnReal.onclick = selectRealMode;
+
+    // Roving radiogroup keyboard navigation (ArrowLeft/Right/Up/Down)
+    segWrap.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (document.activeElement === btnStudio) {
+          btnReal.focus({ preventScroll: true });
+          if (state.hasPhoto) selectRealMode();
+        } else {
+          btnStudio.focus({ preventScroll: true });
+          selectStudioMode();
+        }
+      }
+    });
+
+    btnPick.onclick = () => { fileInput.value = ''; fileInput.click(); };
+    btnCam.onclick = () => { cameraInput.value = ''; cameraInput.click(); };
+    btnAdjust.onclick = () => {
+      state.enabled = true;
+      writeConfig(cfgKey, state);
+      enterFraming();
+    };
+    btnRemove.onclick = async () => {
+      const mySeq = ++opSeq;
+      exitFraming(false);
+      const prevSharp = state.sharpCanvas;
+      const prevBlur = state.blurCanvas;
+      state.enabled = false;
+      state.hasPhoto = false;
+      state.sharpCanvas = null;
+      state.blurCanvas = null;
+      state.portrait = defaultPose();
+      state.landscape = defaultPose();
+      state.texVersion++;
+      releaseCanvas(prevSharp);
+      releaseCanvas(prevBlur);
+      writeConfig(cfgKey, state);
+      syncUI();
+      onChange();
+      try { await deletePhotoBlob(dbName); } catch {}
+      if (mySeq === opSeq) showToast(t('toastRemoved'));
+    };
+
+    fileInput.onchange = () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (f) applyPhotoBlob(f, true);
+    };
+    cameraInput.onchange = () => {
+      const f = cameraInput.files && cameraInput.files[0];
+      if (f) applyPhotoBlob(f, true);
+    };
+
+    btnTargetObj.onclick = () => { state.dragTarget = 'obj'; syncUI(); };
+    btnTargetBg.onclick = () => { state.dragTarget = 'bg'; syncUI(); };
+
+    blurInput.oninput = () => {
+      state.blur = clamp(Number(blurInput.value) / 100, 0, 1);
+      if (mode === 'dom') renderDomBackdrop();
+      onChange();
+    };
+    blurInput.onchange = () => writeConfig(cfgKey, state);
+
+    sizeInput.oninput = () => {
+      const pose = currentPose();
+      pose.objScale = clamp(Number(sizeInput.value) / 100, 0.52, 1.48);
+      if (mode === 'dom') renderDomBackdrop();
+      onChange();
+    };
+    sizeInput.onchange = () => writeConfig(cfgKey, state);
+
+    btnReset.onclick = () => {
+      if (isPortraitViewport()) state.portrait = defaultPose();
+      else state.landscape = defaultPose();
+      state.blur = 0.22;
+      writeConfig(cfgKey, state);
+      syncUI();
+      onChange();
+    };
+
+    btnDone.onclick = () => exitFraming(true);
+
+    // --- Framing Multi-Touch Drag & Pinch / Wheel Zoom (Auto-fades HUD during active drag!) ---
+    const pts = new Map();
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+
+    captureLayer.addEventListener('pointerdown', e => {
+      if (!state.framing) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try { captureLayer.setPointerCapture(e.pointerId); } catch {}
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      hud.classList.add('is-dragging');
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinchStartDist = Math.max(12, Math.hypot(a.x - b.x, a.y - b.y));
+        const pose = currentPose();
+        pinchStartScale = state.dragTarget === 'bg' ? pose.bgScale : pose.objScale;
+      }
+    });
+
+    captureLayer.addEventListener('pointermove', e => {
+      if (!state.framing || !pts.has(e.pointerId)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const prev = pts.get(e.pointerId);
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      const vw = Math.max(1, window.innerWidth || 1280);
+      const vh = Math.max(1, window.innerHeight || 800);
+      const pose = currentPose();
+
+      if (pts.size === 1) {
+        if (state.dragTarget === 'bg') {
+          pose.bgX = clamp(pose.bgX + (dx / vw) * 2.0, -1, 1);
+          pose.bgY = clamp(pose.bgY + (dy / vh) * 2.0, -1, 1);
+        } else {
+          pose.objX = clamp(pose.objX + dx / vw, -0.45, 0.45);
+          pose.objY = clamp(pose.objY + dy / vh, -0.45, 0.45);
+        }
+      } else if (pts.size >= 2) {
+        const [a, b] = [...pts.values()];
+        const dist = Math.max(12, Math.hypot(a.x - b.x, a.y - b.y));
+        const ratio = dist / Math.max(12, pinchStartDist);
+        if (state.dragTarget === 'bg') {
+          pose.bgScale = clamp(pinchStartScale * ratio, 1.0, 3.2);
+        } else {
+          pose.objScale = clamp(pinchStartScale * ratio, 0.52, 1.48);
+          sizeInput.value = String(Math.round(pose.objScale * 100));
+        }
+      }
+      if (mode === 'dom') renderDomBackdrop();
+      onChange();
+    });
+
+    function endCapturePointer(e) {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinchStartDist = 0;
+      if (pts.size === 0) {
+        hud.classList.remove('is-dragging');
+        writeConfig(cfgKey, state);
+      }
+    }
+    captureLayer.addEventListener('pointerup', endCapturePointer);
+    captureLayer.addEventListener('pointercancel', endCapturePointer);
+
+    captureLayer.addEventListener('wheel', e => {
+      if (!state.framing) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const pose = currentPose();
+      const factor = Math.exp(-e.deltaY * 0.0014);
+      if (state.dragTarget === 'bg') {
+        pose.bgScale = clamp(pose.bgScale * factor, 1.0, 3.2);
+      } else {
+        pose.objScale = clamp(pose.objScale * factor, 0.52, 1.48);
+        sizeInput.value = String(Math.round(pose.objScale * 100));
+      }
+      writeConfig(cfgKey, state);
+      if (mode === 'dom') renderDomBackdrop();
+      onChange();
+    }, { passive: false });
+
+    // Framing Keyboard Handler: Tab focus trap, non-destructive Enter, Arrow-key nudging, background shortcut isolation
+    window.addEventListener('keydown', e => {
+      if (!state.framing) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        exitFraming(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const idx = hudFocusOrder.indexOf(document.activeElement);
+        e.preventDefault();
+        e.stopPropagation();
+        const nextIdx = idx === -1
+          ? 0
+          : (idx + (e.shiftKey ? hudFocusOrder.length - 1 : 1)) % hudFocusOrder.length;
+        hudFocusOrder[nextIdx].focus({ preventScroll: true });
+        return;
+      }
+      if (e.key === 'Enter') {
+        // Let Enter activate focused HUD secondary buttons (Move Object / Move Photo / Reset) normally!
+        if (document.activeElement === btnTargetObj || document.activeElement === btnTargetBg || document.activeElement === btnReset) {
+          e.stopPropagation();
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        exitFraming(true);
+        return;
+      }
+      const onRange = document.activeElement === blurInput || document.activeElement === sizeInput;
+      if (!onRange && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        e.stopPropagation();
+        const step = e.shiftKey ? 0.05 : 0.015;
+        const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
+        const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+        const pose = currentPose();
+        if (state.dragTarget === 'bg') {
+          pose.bgX = clamp(pose.bgX + dx * 2, -1, 1);
+          pose.bgY = clamp(pose.bgY + dy * 2, -1, 1);
+        } else {
+          pose.objX = clamp(pose.objX + dx, -0.45, 0.45);
+          pose.objY = clamp(pose.objY + dy, -0.45, 0.45);
+        }
+        writeConfig(cfgKey, state);
+        if (mode === 'dom') renderDomBackdrop();
+        onChange();
+        return;
+      }
+      // Prevent background app single-key shortcuts (Space, ?, 1-4, F, M, N, P) from firing while framing
+      if (!onRange && !(e.key === ' ' && hud.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON')) {
+        e.stopPropagation();
+      }
+    }, true);
+
+    // --- Drag & Drop + Ctrl+V Paste Import (KNOWLEDGE-IMAGE-CANVAS §2.1 compliant) ---
+    let dragDepth = 0;
+    function hasFileTransfer(dt) {
+      if (!dt || !dt.types) return false;
+      for (let i = 0; i < dt.types.length; i++) {
+        if (dt.types[i] === 'Files') return true;
+      }
+      return false;
+    }
+    function hasForeignModalOpen() {
+      const openModal = document.querySelector('dialog[open]');
+      return Boolean(openModal && openModal !== dialog);
+    }
+    function resetDragOverlay() {
+      dragDepth = 0;
+      dropOverlay.hidden = true;
+    }
+
+    window.addEventListener('dragenter', e => {
+      if (e.defaultPrevented || hasForeignModalOpen() || !hasFileTransfer(e.dataTransfer)) return;
+      e.preventDefault();
+      dragDepth++;
+      dropOverlay.hidden = false;
+    });
+    window.addEventListener('dragover', e => {
+      if (e.defaultPrevented || hasForeignModalOpen() || !hasFileTransfer(e.dataTransfer)) return;
+      e.preventDefault();
+    });
+    window.addEventListener('dragleave', e => {
+      if (!hasFileTransfer(e.dataTransfer)) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dropOverlay.hidden = true;
+    });
+    window.addEventListener('dragend', resetDragOverlay);
+    window.addEventListener('blur', resetDragOverlay);
+    window.addEventListener('drop', e => {
+      if (!hasFileTransfer(e.dataTransfer)) return;
+      resetDragOverlay();
+      if (e.defaultPrevented || hasForeignModalOpen()) return;
+      e.preventDefault();
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) applyPhotoBlob(files[0], true);
+    });
+
+    window.addEventListener('paste', e => {
+      if (e.defaultPrevented || hasForeignModalOpen()) return;
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' ||
+          activeEl.tagName === 'SELECT' || activeEl.isContentEditable)) {
+        return;
+      }
+      const cd = e.clipboardData;
+      if (!cd) return;
+      let imgFile = null;
+      if (cd.items) {
+        for (let i = 0; i < cd.items.length; i++) {
+          const it = cd.items[i];
+          if (it.kind === 'file' && it.type && it.type.startsWith('image/')) {
+            imgFile = it.getAsFile();
+            break;
+          }
+        }
+      }
+      if (!imgFile && cd.files && cd.files[0] && cd.files[0].type.startsWith('image/')) {
+        imgFile = cd.files[0];
+      }
+      if (imgFile) {
+        e.preventDefault();
+        applyPhotoBlob(imgFile, true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.framing) syncUI();
+      else if (mode === 'dom') renderDomBackdrop();
+      onChange();
+    });
+
+    // Observe <html lang="..."> changes automatically across all 13 apps
+    const langObserver = new MutationObserver(() => syncUI());
+    langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+    // --- WebGL 2 Dual-Texture Manager (Sharp + Blurred Environment, auto-shrinks VRAM on removal) ---
+    const glSlots = new WeakMap();
+    const PLACEHOLDER_PIXEL = new Uint8Array([140, 136, 130, 255]);
+
+    function createPlaceholderTex(gl, unit) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, PLACEHOLDER_PIXEL);
+      return tex;
+    }
+
+    function resetPlaceholderTex(gl, tex, unit) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, PLACEHOLDER_PIXEL);
+    }
+
+    function bindWebGLTextures(gl, sharpUnit = 0, blurUnit = 1) {
+      if (!gl) return null;
+      let slot = glSlots.get(gl);
+      if (!slot || !gl.isTexture(slot.sharpTex)) {
+        slot = {
+          sharpTex: createPlaceholderTex(gl, sharpUnit),
+          blurTex: createPlaceholderTex(gl, blurUnit),
+          uploadedVersion: -1,
+          hasUploadedPhoto: false
+        };
+        glSlots.set(gl, slot);
+      }
+      if (isActive()) {
+        if (slot.uploadedVersion !== state.texVersion) {
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.activeTexture(gl.TEXTURE0 + sharpUnit);
+          gl.bindTexture(gl.TEXTURE_2D, slot.sharpTex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, state.sharpCanvas);
+          gl.activeTexture(gl.TEXTURE0 + blurUnit);
+          gl.bindTexture(gl.TEXTURE_2D, slot.blurTex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, state.blurCanvas);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          slot.uploadedVersion = state.texVersion;
+          slot.hasUploadedPhoto = true;
+        }
+      } else if (!state.hasPhoto && slot.hasUploadedPhoto) {
+        // Free ~17MB GPU VRAM immediately when photo is removed!
+        resetPlaceholderTex(gl, slot.sharpTex, sharpUnit);
+        resetPlaceholderTex(gl, slot.blurTex, blurUnit);
+        slot.hasUploadedPhoto = false;
+        slot.uploadedVersion = -1;
+      }
+      gl.activeTexture(gl.TEXTURE0 + sharpUnit);
+      gl.bindTexture(gl.TEXTURE_2D, slot.sharpTex);
+      gl.activeTexture(gl.TEXTURE0 + blurUnit);
+      gl.bindTexture(gl.TEXTURE_2D, slot.blurTex);
+      return slot;
+    }
+
+    function getWebGLUniforms(viewW, viewH) {
+      if (!isActive()) {
+        return {
+          active: 0,
+          blur: 0,
+          uvTrans: [1, 1, 0, 0],
+          objTrans: [0, 0, 1, 0],
+          envAvg: state.stats.avg,
+          envTop: state.stats.top,
+          envBot: state.stats.bot
+        };
+      }
+      const vw = Math.max(1, viewW);
+      const vh = Math.max(1, viewH);
+      const r = computeBgRect(vw, vh);
+      const scaleU = vw / r.w;
+      const offU = -r.x / r.w;
+      const scaleV = vh / r.h;
+      const offV = 1 - (vh - r.y) / r.h;
+      const pose = currentPose();
+      return {
+        active: 1,
+        blur: state.blur,
+        uvTrans: [scaleU, scaleV, offU, offV],
+        objTrans: [pose.objX, -pose.objY, pose.objScale, state.stats.luma],
+        envAvg: state.stats.avg,
+        envTop: state.stats.top,
+        envBot: state.stats.bot
+      };
+    }
+
+    function toObjectClient(clientX, clientY, rect) {
+      if (!isActive()) return [clientX, clientY];
+      const vw = Math.max(1, window.innerWidth || 1280);
+      const vh = Math.max(1, window.innerHeight || 800);
+      const r = rect || (stageEl ? stageEl.getBoundingClientRect() : { left: 0, top: 0, width: vw, height: vh });
+      return mapClientToObject(clientX, clientY, r, currentPose(), mode, getPivotY(), vw, vh);
+    }
+
+    function fromObjectScreen(sx, sy, viewW, viewH) {
+      if (!isActive()) return [sx, sy, 1];
+      return mapObjectToScreen(sx, sy, viewW, viewH, currentPose(), getPivotY());
+    }
+
+    // Boot: restore persisted photo from IndexedDB asynchronously with opSeq race guard
+    syncUI();
+    const bootSeq = opSeq;
+    (async () => {
+      try {
+        const blob = await loadPhotoBlob(dbName);
+        if (bootSeq !== opSeq) return;
+        if (blob) {
+          const wantEnabled = saved ? saved.enabled : true;
+          await applyPhotoBlob(blob, false);
+          if (opSeq === bootSeq + 1) {
+            state.enabled = wantEnabled;
+            syncUI();
+            onChange();
+          }
+        } else if (state.enabled) {
+          state.enabled = false;
+          syncUI();
+        }
+      } catch {
+        if (bootSeq === opSeq && state.enabled) {
+          state.enabled = false;
+          syncUI();
+        }
+      }
+    })();
+
+    return {
+      isActive,
+      isFraming: () => state.framing,
+      enterFraming,
+      exitFraming,
+      translate: () => syncUI(),
+      bindWebGLTextures,
+      getWebGLUniforms,
+      draw2DBackground,
+      renderDomBackdrop,
+      toObjectClient,
+      fromObjectScreen,
+      getPose: () => currentPose(),
+      applyPhotoBlob
+    };
+  }
+
+  createRealBackdrop._testGeometry = { mapClientToObject, mapObjectToScreen };
+  globalThis.createRealBackdrop = createRealBackdrop;
+})();
 </script>
 <script>
 'use strict';
@@ -2215,6 +4109,8 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     fullscreenLabel.textContent = active ? t.fullscreenExit : t.fullscreenEnter;
   }
 
+  let backdrop = null;
+
   function translate() {
     const code = currentLang();
     const t = messages[code] || messages.en;
@@ -2235,6 +4131,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     syncDurationUI();
     syncSoundUI();
     syncFullscreenUI();
+    if (backdrop && typeof backdrop.translate === 'function') backdrop.translate();
     const moreApps = el('moreApps');
     if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
     const fb = el('feedback');
@@ -2268,6 +4165,13 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   }
   function hideChrome() {
     clearTimeout(chromeTimer);
+    if (backdrop && backdrop.isFraming()) {
+      if (chrome && chrome.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      chrome.classList.add('is-immersive');
+      return;
+    }
     if (!canAutoHideChrome()) return;
     chrome.classList.add('is-immersive');
   }
@@ -2278,6 +4182,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     }, delayMs);
   }
   function wakeChrome(delayMs = 3200) {
+    if (backdrop && backdrop.isFraming()) return;
     chrome.classList.remove('is-immersive');
     scheduleChromeHide(delayMs);
   }
@@ -2290,16 +4195,47 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     scheduleChromeHide(3000);
   });
 
-  el('help').onclick = () => {
+  let helpOpenedByPointer = false;
+  const helpBtn = el('help');
+  helpBtn.addEventListener('pointerdown', () => {
+    helpOpenedByPointer = true;
+  });
+  helpBtn.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      helpOpenedByPointer = false;
+    }
+  });
+  helpBtn.onclick = () => {
     clearTimeout(chromeTimer);
     chrome.classList.remove('is-immersive');
     dialog.showModal();
   };
 
   dialog.addEventListener('close', () => {
-    scheduleChromeHide(2600);
+    const blurInvoker = helpOpenedByPointer;
+    helpOpenedByPointer = false;
+    if (blurInvoker) {
+      if (document.activeElement === helpBtn) helpBtn.blur();
+      queueMicrotask(() => {
+        if (document.activeElement === helpBtn) helpBtn.blur();
+      });
+    }
+    if (!(backdrop && backdrop.isFraming())) {
+      scheduleChromeHide(2600);
+    }
     requestFrame();
   });
+
+  backdrop = typeof createRealBackdrop === 'function' ? createRealBackdrop({
+    slug: 'hourglass',
+    mode: 'webgl',
+    dialog,
+    stageEl: stage,
+    showToast,
+    onChange: () => requestFrame(),
+    onEnterFraming: () => hideChrome(),
+    onExitFraming: () => scheduleChromeHide(2600)
+  }) : null;
 
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -2681,7 +4617,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   let activeDrag = null;
   let lastObjectTapMs = -1000;
 
-  globalThis.webAppCanReload = () => !activeDrag && engine.getTopFrac() === 0;
+  globalThis.webAppCanReload = () => !activeDrag && engine.getTopFrac() === 0 && !(backdrop && backdrop.isFraming());
 
   const camState = {
     pos: [0, 0, 7],
@@ -2758,8 +4694,9 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
   function isPointNearHourglass(clientX, clientY) {
     const rect = stage.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
+    const [ox, oy] = backdrop ? backdrop.toObjectClient(clientX, clientY, rect) : [clientX, clientY];
+    const px = ox - rect.left;
+    const py = oy - rect.top;
     const [cx, cy, scale] = worldToScreen(0, 0.05, 0);
     const halfW = 0.72 * scale + 24;
     const halfH = 1.14 * scale + 24;
@@ -2768,15 +4705,19 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
   // --- Pointer & Keyboard Gestures ---
   stage.addEventListener('pointerdown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.button !== undefined && event.button !== 0) return;
     if (activeDrag) return;
     ensureAudioUnlocked();
 
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
     try { stage.setPointerCapture(event.pointerId); } catch {}
     activeDrag = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      startObjY: oy,
       lastY: event.clientY,
       lastMs: performance.now(),
       velY: 0,
@@ -2788,6 +4729,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   });
 
   stage.addEventListener('pointermove', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.pointerType === 'mouse' && event.buttons === 0 && event.clientY < 76) {
       wakeChrome(3200);
     }
@@ -2795,6 +4737,10 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
     const dx = event.clientX - activeDrag.startX;
     const dy = event.clientY - activeDrag.startY;
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
+    const objDy = oy - activeDrag.startObjY;
+    const effDy = Math.abs(objDy) > Math.abs(dy) ? objDy : dy;
     const nowP = performance.now();
     const dtMs = Math.max(1, nowP - activeDrag.lastMs);
     activeDrag.velY = 0.65 * activeDrag.velY + 0.35 * ((event.clientY - activeDrag.lastY) / dtMs);
@@ -2803,7 +4749,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
     if (Math.hypot(dx, dy) > 8) activeDrag.moved = true;
 
-    if (Math.abs(dy) > 9) {
+    if (Math.abs(dy) > 9 || Math.abs(effDy) > 12) {
       if (!activeDrag.dragging3D) {
         activeDrag.dragging3D = true;
         stage.classList.add('is-dragging');
@@ -2811,7 +4757,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
         engine.beginDrag(Date.now());
       }
       const spanPx = Math.max(160, Math.min(viewHeight * 0.42, 300));
-      const angle = (dy / spanPx) * Math.PI * 0.88;
+      const angle = (effDy / spanPx) * Math.PI * 0.88;
       engine.updateDrag(angle, Date.now());
       requestFrame();
     }
@@ -2824,9 +4770,13 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     stage.classList.remove('is-dragging');
 
     const dy = event.clientY - drag.startY;
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
+    const objDy = oy - drag.startObjY;
+    const effDy = Math.abs(objDy) > Math.abs(dy) ? objDy : dy;
     if (drag.dragging3D) {
-      const commit = !cancelled && (Math.abs(dy) >= 34 || Math.abs(drag.velY) >= 0.28);
-      const dir = (Math.abs(dy) >= 8 ? dy : drag.velY) >= 0 ? 1 : -1;
+      const commit = !cancelled && (Math.abs(dy) >= 34 || Math.abs(effDy) >= 34 || Math.abs(drag.velY) >= 0.28);
+      const dir = (Math.abs(effDy) >= 8 ? effDy : drag.velY) >= 0 ? 1 : -1;
       engine.endDrag(commit, dir, Date.now());
       if (commit) {
         playFlipTurnWhisper();
@@ -2836,8 +4786,8 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
       return;
     }
 
-    if (!cancelled && drag.moved && Math.abs(dy) >= 34) {
-      performFlip(dy >= 0 ? 1 : -1, false);
+    if (!cancelled && drag.moved && (Math.abs(dy) >= 34 || Math.abs(effDy) >= 34)) {
+      performFlip(effDy >= 0 ? 1 : -1, false);
       hideChrome();
       return;
     }
@@ -2865,6 +4815,7 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   stage.addEventListener('pointercancel', event => finishPointer(event, true));
 
   window.addEventListener('keydown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.key === 'Tab') {
       chrome.classList.remove('is-immersive');
       scheduleChromeHide(4500);
@@ -2933,6 +4884,15 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   uniform float uSandTiltZ;
   uniform float uStreamActive;
   uniform float uTime;
+  uniform int uHasBg;
+  uniform sampler2D uBgSharp;
+  uniform sampler2D uBgBlur;
+  uniform float uBgBlurAmt;
+  uniform vec4 uBgUv;
+  uniform vec4 uObjTrans;
+  uniform vec3 uEnvAvg;
+  uniform vec3 uEnvTop;
+  uniform vec3 uEnvBot;
 
   out vec4 fragColor;
 
@@ -3174,7 +5134,25 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     return bestMat != MAT_NONE;
   }
 
-  // Studio Photography Softbox HDR Environment (High contrast negative-fill + crisp stripboxes)
+  vec3 sampleRealBg(vec2 suv, float extraBlur) {
+    vec2 iuv = clamp(suv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+    vec3 s = texture(uBgSharp, iuv).rgb;
+    vec3 b = texture(uBgBlur, iuv).rgb;
+    return mix(s, b, clamp(uBgBlurAmt + extraBlur, 0.0, 1.0));
+  }
+
+  vec2 rayDirToScreenUV(vec3 dirW) {
+    float aspect = uRes.x / max(1.0, uRes.y);
+    float zc = max(0.05, dot(dirW, uCamFwd));
+    float ndcX = dot(dirW, uCamRight) / (zc * uTanHalfFov * aspect);
+    float ndcY = dot(dirW, uCamUp) / (zc * uTanHalfFov);
+    vec2 pObjUv = vec2(ndcX * 0.5 + 0.5, ndcY * 0.5 + 0.5);
+    vec2 pObjFrag = pObjUv * uRes;
+    float objScale = max(0.08, uObjTrans.z);
+    return ((pObjFrag - 0.5 * uRes) * objScale + (vec2(0.5) + uObjTrans.xy) * uRes) / max(vec2(1.0), uRes);
+  }
+
+  // Studio Photography Softbox HDR Environment (High contrast negative-fill + crisp stripboxes + Real Photo Env)
   vec3 evalStudioEnv(vec3 rd) {
     float up = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
     vec3 sky = mix(vec3(0.22, 0.21, 0.195), vec3(0.50, 0.485, 0.458), smoothstep(0.38, 0.92, up));
@@ -3182,12 +5160,13 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     float horizonFlag = exp(-pow((rd.y + 0.02) * 6.5, 2.0));
     sky *= (1.0 - 0.52 * horizonFlag);
 
+    vec3 lights = vec3(0.0);
     // Overhead key softbox
     if (rd.y > 0.08) {
       vec2 uv = rd.xz / rd.y;
       vec2 box = abs(uv - vec2(-0.28, 0.34)) - vec2(0.68, 0.46);
       float mask = 1.0 - smoothstep(-0.05, 0.16, max(box.x, box.y));
-      sky += vec3(3.10, 3.02, 2.86) * mask;
+      lights += vec3(3.10, 3.02, 2.86) * mask;
     }
 
     // Crisp left-front vertical glass-contour stripbox & warm right-rear rim stripbox
@@ -3195,10 +5174,20 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     vec2 az = normalize(rd.xz + vec2(1e-5));
     float leftStrip = smoothstep(0.84, 0.965, dot(az, normalize(vec2(-0.78, 0.62))));
     float rightStrip = smoothstep(0.87, 0.975, dot(az, normalize(vec2(0.82, 0.57))));
-    sky += vec3(2.85, 2.88, 2.95) * vBand * leftStrip;
-    sky += vec3(1.75, 1.64, 1.46) * vBand * rightStrip;
+    lights += vec3(2.85, 2.88, 2.95) * vBand * leftStrip;
+    lights += vec3(1.75, 1.64, 1.46) * vBand * rightStrip;
 
-    return sky;
+    if (uHasBg == 1) {
+      vec2 ruv = clamp(vec2(0.5 + 0.42 * rd.x, 0.5 + 0.42 * rd.y), 0.02, 0.98);
+      vec2 iuv = clamp(ruv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+      vec3 envTex = pow(texture(uBgBlur, iuv).rgb, vec3(2.2)) * 1.15;
+      vec3 hemi = pow(mix(uEnvBot, uEnvTop, up), vec3(2.2)) * 1.15;
+      vec3 realEnv = mix(hemi, envTex, 0.74);
+      vec3 tint = mix(vec3(1.0), clamp(uEnvAvg * 1.75, vec3(0.58), vec3(1.42)), 0.35);
+      return (realEnv * 0.96 + lights * 0.36) * tint;
+    }
+
+    return sky + lights;
   }
 
   // Seamless Warm Studio Cyclorama Backdrop & Desk Plane (zero hard horizon seam)
@@ -3246,6 +5235,23 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     return clamp(mix(coreDark, 1.0, keyShadow) * mix(1.0 - 0.80 * restFactor, 1.0, crevice) + max(0.0, caustic), 0.12, 1.05);
   }
 
+  vec3 evalRealBgSrgbAtRay(vec3 sampleDirFromCam, vec3 roDesk, vec3 rdDesk, float extraBlur) {
+    vec2 suv = rayDirToScreenUV(sampleDirFromCam);
+    vec3 photo = sampleRealBg(suv, extraBlur);
+    if (rdDesk.y < -0.0005) {
+      float td = (Y_DESK - roDesk.y) / rdDesk.y;
+      if (td > 0.001 && td < 16.0) {
+        vec3 pDesk = roDesk + rdDesk * td;
+        float occ = deskShadowAndAO(pDesk);
+        float distFade = 1.0 - smoothstep(1.30, 2.75, length(pDesk.xz));
+        float shMul = mix(1.0, min(1.0, occ), distFade);
+        float caustic = max(0.0, occ - 1.0) * distFade;
+        photo = photo * shMul + vec3(1.0, 0.92, 0.74) * caustic * (0.30 + 0.70 * dot(photo, vec3(0.3333)));
+      }
+    }
+    return clamp(photo, 0.0, 1.0);
+  }
+
   vec3 shadeDesk(vec3 p, vec3 roW, vec3 rdW) {
     vec3 cyc = evalBackdrop(roW, rdW);
     float distXZ = length(p.xz * vec2(0.52, 0.62));
@@ -3281,9 +5287,10 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     vec3 h = normalize(keyL + vDirW);
     float spec = pow(max(0.0, dot(nW, h)), 36.0) * (1.0 - rough) * 0.42;
     float fres = 0.04 + 0.32 * pow(1.0 - max(0.0, dot(nW, vDirW)), 4.0);
-    vec3 envSatin = evalStudioEnv(reflect(-vDirW, nW)) * 0.12 * fres;
+    vec3 envSatin = evalStudioEnv(reflect(-vDirW, nW)) * (uHasBg == 1 ? 0.22 : 0.12) * fres;
+    vec3 envTint = uHasBg == 1 ? mix(vec3(1.0), clamp(uEnvAvg * 1.70, vec3(0.68), vec3(1.32)), 0.26) : vec3(1.0);
 
-    return col * diff * 2.15 + vec3(0.96, 0.88, 0.76) * spec + envSatin;
+    return (col * diff * 2.15 + vec3(0.96, 0.88, 0.76) * spec) * envTint + envSatin;
   }
 
   // Polished Machined Brass Shading (F0 = warm gold-brass)
@@ -3302,9 +5309,10 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     return (env * fres * 0.88 + vec3(1.0, 0.93, 0.76) * glint) * capAO;
   }
 
-  // Trace background behind or outside glass (Frame + Studio Desk + Seamless Backdrop)
-  vec3 traceSceneBehind(vec3 roW, vec3 rdW, out float hitTW) {
+  // Trace background behind or outside glass (Frame + Studio Desk + Seamless Backdrop / Real Photo)
+  vec3 traceSceneBehind(vec3 roW, vec3 rdW, vec3 sampleDirFromCam, float extraBlur, out float hitTW, out bool hitOpaqueFrame) {
     hitTW = 1e9;
+    hitOpaqueFrame = false;
     vec3 roBody = rotFlip(roW - vec3(0.0, uCenterY, 0.0), -uBodyAngle);
     vec3 rdBody = rotFlip(rdW, -uBodyAngle);
 
@@ -3321,10 +5329,15 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
     if (hitF && (tDesk < 0.0 || tFrame < tDesk)) {
       hitTW = tFrame;
+      hitOpaqueFrame = true;
       vec3 pL = roBody + rdBody * tFrame;
       vec3 nW = rotFlip(nFrameL, uBodyAngle);
       if (mFrame == MAT_BRASS) return shadeBrass(pL, nW, -rdW);
       return shadeWalnut(pL, nW, -rdW);
+    }
+    if (uHasBg == 1) {
+      vec3 realSrgb = evalRealBgSrgbAtRay(sampleDirFromCam, roW, rdW, extraBlur);
+      return pow(realSrgb, vec3(2.2)) * 1.18;
     }
     if (tDesk > 0.0) {
       hitTW = tDesk;
@@ -3432,6 +5445,9 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
       lit += vec3(1.45, 1.36, 1.15) * glint;
     }
 
+    if (uHasBg == 1) {
+      lit *= mix(vec3(1.0), clamp(uEnvAvg * 1.70, vec3(0.72), vec3(1.28)), 0.22);
+    }
     return lit;
   }
 
@@ -3495,14 +5511,18 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
   }
 
   void main() {
-    vec2 ndc = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
+    float objScale = max(0.08, uObjTrans.z);
+    vec2 objFrag = (gl_FragCoord.xy - (vec2(0.5) + uObjTrans.xy) * uRes) / objScale + 0.5 * uRes;
+    vec2 ndc = (objFrag / max(vec2(1.0), uRes)) * 2.0 - 1.0;
     float aspect = uRes.x / max(1.0, uRes.y);
     vec3 roW = uCamPos;
     vec3 rdW = normalize(uCamFwd + ndc.x * aspect * uTanHalfFov * uCamRight + ndc.y * uTanHalfFov * uCamUp);
 
     // 1. Trace opaque structural scene first (Front/Rear Pillars, Walnut Caps, Studio Desk)
     float tOpaqueW;
-    vec3 baseCol = traceSceneBehind(roW, rdW, tOpaqueW);
+    bool hitPrimaryFrame;
+    vec3 baseCol = traceSceneBehind(roW, rdW, rdW, 0.0, tOpaqueW, hitPrimaryFrame);
+    float objectCoverage = hitPrimaryFrame ? 1.0 : 0.0;
 
     // 2. Transform ray into upright-aligned sand/glass chamber frame (rotated by uRelTilt)
     vec3 roS = rotFlip(roW - vec3(0.0, uCenterY, 0.0), -uRelTilt);
@@ -3530,9 +5550,13 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
         float glassWallThick = entersCavity
           ? ((tIn1 - tOut1) + (tOut2 - tIn2))
           : (tOut2 - tOut1);
-        vec3 refrDirW = normalize(rdW - (nOut1W * 0.065 + nOut2W * 0.035) * clamp(glassWallThick * 3.2, 0.15, 1.25));
+        float refrScale = uHasBg == 1 ? 1.45 : 1.0;
+        vec3 refrDirW = normalize(rdW - (nOut1W * 0.065 + nOut2W * 0.035) * refrScale * clamp(glassWallThick * 3.2, 0.15, 1.25));
+        vec3 pExitW = roW + rdW * tOut2;
+        vec3 refrSampleDir = normalize((pExitW + refrDirW * 2.35) - uCamPos);
         float dummyT;
-        vec3 behindGlassCol = traceSceneBehind(roW + rdW * tOut2, refrDirW, dummyT);
+        bool dummyFrame;
+        vec3 behindGlassCol = traceSceneBehind(pExitW, refrDirW, refrSampleDir, 0.04 * clamp(glassWallThick * 2.4, 0.2, 1.0), dummyT, dummyFrame);
 
         // Ultra-pure borosilicate transmission (no milky haze; slight jewel depth only in thick pinched waist)
         vec3 beerTint = exp(-vec3(0.11, 0.065, 0.072) * glassWallThick);
@@ -3657,13 +5681,19 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
         // Smooth subpixel silhouette anti-aliasing at outer glass tangent
         float rimAA = smoothstep(0.0, 0.09, ndv1);
-        baseCol = mix(baseCol, glassCol, clamp(rimAA * 0.94 + 0.06, 0.0, 1.0));
+        float glassMask = clamp(rimAA * 0.94 + 0.06, 0.0, 1.0);
+        baseCol = mix(baseCol, glassCol, glassMask);
+        objectCoverage = max(objectCoverage, glassMask);
       }
     }
 
-    // ACES Filmic Tone Mapping + sRGB Gamma + 1-LSB Dither
+    // ACES Filmic Tone Mapping + sRGB Gamma + Direct sRGB Real Photo Shadow-Catcher Bypass + 1-LSB Dither
     vec3 col = acesTonemap(baseCol * 1.05);
     col = pow(col, vec3(1.0 / 2.2));
+    if (uHasBg == 1) {
+      vec3 directBgSrgb = evalRealBgSrgbAtRay(rdW, roW, rdW, 0.0);
+      col = mix(directBgSrgb, col, objectCoverage);
+    }
     float dither = (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
     fragColor = vec4(clamp(col + dither, 0.0, 1.0), 1.0);
   }`;
@@ -3731,7 +5761,16 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
             uBotVol: u('uBotVol'),
             uSandTiltZ: u('uSandTiltZ'),
             uStreamActive: u('uStreamActive'),
-            uTime: u('uTime')
+            uTime: u('uTime'),
+            uHasBg: u('uHasBg'),
+            uBgSharp: u('uBgSharp'),
+            uBgBlur: u('uBgBlur'),
+            uBgBlurAmt: u('uBgBlurAmt'),
+            uBgUv: u('uBgUv'),
+            uObjTrans: u('uObjTrans'),
+            uEnvAvg: u('uEnvAvg'),
+            uEnvTop: u('uEnvTop'),
+            uEnvBot: u('uEnvBot')
           };
           return;
         }
@@ -3805,6 +5844,29 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     gl.uniform1f(glUniforms.uSandTiltZ, snap.sandTiltZ);
     gl.uniform1f(glUniforms.uStreamActive, snap.streamActive);
     gl.uniform1f(glUniforms.uTime, timeSec);
+    if (backdrop) {
+      backdrop.bindWebGLTextures(gl, 0, 1);
+      const bu = backdrop.getWebGLUniforms(stage.width, stage.height);
+      gl.uniform1i(glUniforms.uHasBg, bu.active ? 1 : 0);
+      gl.uniform1i(glUniforms.uBgSharp, 0);
+      gl.uniform1i(glUniforms.uBgBlur, 1);
+      gl.uniform1f(glUniforms.uBgBlurAmt, bu.blur);
+      gl.uniform4fv(glUniforms.uBgUv, bu.uvTrans);
+      gl.uniform4fv(glUniforms.uObjTrans, bu.objTrans);
+      gl.uniform3fv(glUniforms.uEnvAvg, bu.envAvg);
+      gl.uniform3fv(glUniforms.uEnvTop, bu.envTop);
+      gl.uniform3fv(glUniforms.uEnvBot, bu.envBot);
+    } else {
+      gl.uniform1i(glUniforms.uHasBg, 0);
+      gl.uniform1i(glUniforms.uBgSharp, 0);
+      gl.uniform1i(glUniforms.uBgBlur, 1);
+      gl.uniform1f(glUniforms.uBgBlurAmt, 0);
+      gl.uniform4f(glUniforms.uBgUv, 1, 1, 0, 0);
+      gl.uniform4f(glUniforms.uObjTrans, 0, 0, 1, 0);
+      gl.uniform3f(glUniforms.uEnvAvg, 0.55, 0.53, 0.50);
+      gl.uniform3f(glUniforms.uEnvTop, 0.64, 0.65, 0.67);
+      gl.uniform3f(glUniforms.uEnvBot, 0.46, 0.42, 0.37);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -3814,14 +5876,22 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
     ctx2d.save();
     ctx2d.scale(pixelRatio, pixelRatio);
 
-    const bgGrad = ctx2d.createRadialGradient(
-      viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
-      viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.76
-    );
-    bgGrad.addColorStop(0, '#dbd5cc');
-    bgGrad.addColorStop(1, '#a39d93');
-    ctx2d.fillStyle = bgGrad;
-    ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    const hasRealBg = Boolean(backdrop && backdrop.draw2DBackground(ctx2d, viewWidth, viewHeight, false));
+    if (!hasRealBg) {
+      const bgGrad = ctx2d.createRadialGradient(
+        viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
+        viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.76
+      );
+      bgGrad.addColorStop(0, '#dbd5cc');
+      bgGrad.addColorStop(1, '#a39d93');
+      ctx2d.fillStyle = bgGrad;
+      ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    }
+
+    const pose = backdrop && backdrop.isActive() ? backdrop.getPose() : { objX: 0, objY: 0, objScale: 1 };
+    ctx2d.translate(viewWidth * (0.5 + (pose.objX || 0)), viewHeight * (0.5 + (pose.objY || 0)));
+    ctx2d.scale(pose.objScale || 1, pose.objScale || 1);
+    ctx2d.translate(-viewWidth * 0.5, -viewHeight * 0.5);
 
     const [cx, cy, sc] = worldToScreen(0, centerY, 0);
 

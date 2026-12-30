@@ -4,7 +4,7 @@ A tactile, full-screen blown borosilicate glass, American black walnut, and poli
 
 - **Authentic optics & volume conservation**: Double-wall borosilicate glass (thickened at the pinched waist, crystal-clear through the center) houses fine quartz sand whose levels are solved from exact cross-sectional volume integration `V(h) = ∫ π r_inner(y)² dy` with an upper funnel crater and lower 32° angle-of-repose sand cone.
 - **Natural 3D flip**: Swipe up or down anywhere (or double-tap the hourglass / press `F` or `Space`) to turn the hourglass 180° in 3D; flipping partway strictly conserves the exact sand volume in each bulb.
-- **Quiet settings inside `?`**: Choose `1 min`, `3 min` (default), `5 min`, `15 min`, or `30 min`, toggle the soft sand whisper & completion chime (`M`), switch among 18 languages, or save a standalone offline HTML copy (`Ctrl+S` / `⌘S`).
+- **Quiet settings inside `?`**: Choose `1 min`, `3 min` (default), `5 min`, `15 min`, or `30 min`, import a real desk photo as the backdrop (with optical glass refraction, shadow catching, depth-of-field blur, and lockable framing), toggle the soft sand whisper & completion chime (`M`), switch among 18 languages, or save a standalone offline HTML copy (`Ctrl+S` / `⌘S`).
 
 ## Page views
 
@@ -20,7 +20,7 @@ With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open
 
 For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only language, sand duration, and sound preferences are saved locally.
+Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only language, sand duration, sound preferences, and optional custom backdrop photos are saved locally in your browser.
 
 ## Version history
 

@@ -3,26 +3,29 @@
 ## 施工前查核與適用條件
 
 - **查核日期與規範基準**：`2026-12-30`｜依據 `webapp-kit/NEW-APP-PLAYBOOK.md`、`docs/TASTE.md`、`docs/KNOWLEDGE-TIMER-RHYTHM.md`、`docs/RULE-DELTA.md`（R227）與 `docs/KNOWLEDGE-LINKS.md`（R223）。
-- **核心任務與設備適用矩陣**：[核心任務與設備適用矩陣](../tools/test-profile.json)（`status: confirmed`，`checkedVersion: v001`，`device: general`；主力涵蓋 `390×844` 直向觸控、`844×390` 橫向觸控與 `1280×800` 桌面滑鼠／鍵盤，0 待實機、0 待判定）。
+- **核心任務與設備適用矩陣**：[核心任務與設備適用矩陣](../tools/test-profile.json)（`status: confirmed`，`checkedVersion: v003`，`device: general`；主力涵蓋 `390×844` 直向觸控、`844×390` 橫向觸控與 `1280×800` 桌面滑鼠／鍵盤，0 待實機、0 待判定）。
 - **核准設計定案（見 [知識庫](KNOWLEDGE.md)）**：
   - `immersive-object`（`v001` 創作者拍板核准）：創作者最高要求「質感要像真品實物，不要旁邊多字眼，設定好就是個實物的感覺」——全螢幕 `100dvh` 單一攝影棚級吹製玻璃沙漏舞台，主畫面 100% 零倒數數字、零進度條、零滑桿、零按鈕；翻轉或閒置時頂列自動柔和淡化（輕點空白背景、滑鼠移近頂緣或按 `Tab`／`?`／`Esc` 皆可喚回），5 段時長（`1 / 3 / 5 / 15 / 30 分鐘`）、翻轉鈕、音效開關、全螢幕、18 語系與 `R053` 分享全數收納於「？」彈窗。
+  - `real-backdrop-framing`（`v003` 創作者拍板核准）：於「？」選單支援匯入／拖放／貼上實景背景照片（本機 IndexedDB 儲存、零上傳）、雙層硼矽玻璃真光學 Snell 折射、黃銅立柱與黑胡桃木清漆實景環境反射、直出 sRGB 零接縫透明承影桌面，以及「調整構圖」拖曳縮放對齊桌面與景深柔焦鎖定。
 - **不適用項目與依據**：
   - `Siri 捷徑（R035/R038）`：不適用（純視覺實物沉浸沙漏作品，未提供 `.shortcut` 檔案）。
   - `硬法規地區限定（R130/R254）`：不適用（全球通用實物器物作品，首版直接內建完整 18 語系 UI）。
 
 ## 預覽編號與自動化驗收紀錄
 
-- **目前預覽與首發版號**：`v001`（由 `node tools/prepare-preview.mjs` 產生，`offline.html` 與 `version.js` 同步一致；**狀態：已通過評審團 2.1（96/100），待 GH 發布員建倉上架**）。
+- **目前預覽版號**：`v003`（基於 `origin/main` 已發布之 `v002`「胡桃木沙漏」SEO 名稱版升級實景背景光學融合與構圖鎖定；由 `node tools/prepare-preview.mjs` 產生，`offline.html` 與 `version.js` 同步一致）。
 - **自動化硬防線實測（全綠）**：
-  - `node --test tools/verify.mjs`：**20 / 20 通過**（18 語系、首繪語言與 RTL 防閃 `R233`、離線單檔 MIT 授權與 `#moreApps` 精確白名單 `R110`/`R174`、SW 快取隔離、GoatCounter 隱私隔離、無孤兒控件）。
+  - `node --test tools/verify.mjs`：**20 / 20 通過**（18 語系、首繪語言與 RTL 防閃 `R233`、離線單檔 MIT 授權與 `#moreApps` 精確白名單 `R110`/`R174`、SW 快取隔離含 `./real-backdrop.js`、GoatCounter 隱私隔離、無孤兒控件）。
   - `node tools/state-test.mjs`：**通過**（驗證 320 層內壁旋轉體積積分單調性 `V_top + V_bottom === V_total`、10%／37%／85%／100% 中途連續翻轉 20 次與空中雙翻沙量 100% 守恆無 `NaN`、跨背景長時間 `Date.now()` 差值補算精確收斂至流盡靜止）。
-  - `node ../webapp-kit/tools/test-profile.mjs . --require-confirmed`：**通過**（`R219 planned v001 general`）。
+  - `node ../webapp-kit/tools/test-profile.mjs . --require-confirmed`：**通過**（`R219 planned v003 general`）。
   - `node ../webapp-kit/tools/stability-lint.mjs . --strict`：**0 error(s), 0 warn(s)**。
-  - `node ../webapp-kit/tools/stability-smoke.mjs .`：**8 / 8 gates 全數通過**（含損毀 `localStorage` 自癒、三視口零溢位、無遮擋、`role="radiogroup"` 5 段時長互斥切換與熱區驗證、無裸佔位符與 `R155` 防黏字、離線互動、連點韌性）。
+  - `node ../webapp-kit/tools/stability-smoke.mjs .`：**8 / 8 gates 全數通過**。
+  - `verify-backdrop-shots.mjs hourglass`：**通過**（桌機／手機實景背景匯入、硼矽玻璃折射、透明桌面承影、構圖調整鎖定與熱區全綠）。
 - **獨立唯讀評審團 2.1 審查與增量精修紀錄**：
   - **初審分數**：現況體質總分 **`93 / 100`**｜實物擬真度獨立分 **`92 / 100`**｜**零 P0 / 零 P1**｜合規底線 `R105`、`R110`、`R099`、`R053`、`R100`、`R042`/`R155` 全數 **PASS**。
   - **增量精修（R225 / R227 r2）**：已全數採納並修妥 3 項 `P2` 細節——(`HG-01`) `scheduleAudioSuspend` 新增 `audioHoldUntilMs` 最晚保持時刻保護，確保流盡當幀 `1600ms` 閒置排程絕不提前切斷 `playCompletionChime` 的 `2.85s` 溫潤磬音尾韻；(`HG-02`) `deskShadowAndAO` 升級離地抬升與橫傾橢圓半影衰減（中段透明玻璃腰身透光、消弭翻轉騰空時的深黑正圓斑），並柔化黑胡桃木山紋對比使其更溫潤自然；(`HG-03`) 點擊彈窗內 `#flipBtn` 自動關閉對話框直接觀賞全螢幕 3D 翻轉、`#durationGroup` 補齊左右／上下方向鍵（含 RTL 鏡像與 `Home`/`End`）切換支援，並於 `dialog` 加入 `clip-path: inset(0 round 18px)` 防捲軸削平圓角。
-  - **R227 r2 獨立增量複驗定案分數**：`HG-01`～`HG-03` 全數核簽 **PASS（3/3 Resolved）** → 最終評審團 2.1 體質總分 **`96 / 100`**｜實物擬真度獨立分 **`95 / 100`**｜**零 P0 / 零 P1**（准予出廠）。
+  - **R227 r2 獨立增量複驗定案分數（`v001`）**：`HG-01`～`HG-03` 全數核簽 **PASS（3/3 Resolved）** → 最終評審團 2.1 體質總分 **`96 / 100`**｜實物擬真度獨立分 **`95 / 100`**｜**零 P0 / 零 P1**（准予出廠）。
+  - **`v003` 實景背景光學折射融合評審團 2.1 終審（R230）**：現況體質總分 **`96 / 100`**｜實景光學融合獨立分 **`96 / 100`**｜**零 P0 / 零 P1 / 零 P2**（准予放行出廠）。
 
 ## 歷史版本
 

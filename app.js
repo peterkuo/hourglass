@@ -470,6 +470,8 @@
     fullscreenLabel.textContent = active ? t.fullscreenExit : t.fullscreenEnter;
   }
 
+  let backdrop = null;
+
   function translate() {
     const code = currentLang();
     const t = messages[code] || messages.en;
@@ -490,6 +492,7 @@
     syncDurationUI();
     syncSoundUI();
     syncFullscreenUI();
+    if (backdrop && typeof backdrop.translate === 'function') backdrop.translate();
     const moreApps = el('moreApps');
     if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
     const fb = el('feedback');
@@ -523,6 +526,13 @@
   }
   function hideChrome() {
     clearTimeout(chromeTimer);
+    if (backdrop && backdrop.isFraming()) {
+      if (chrome && chrome.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      chrome.classList.add('is-immersive');
+      return;
+    }
     if (!canAutoHideChrome()) return;
     chrome.classList.add('is-immersive');
   }
@@ -533,6 +543,7 @@
     }, delayMs);
   }
   function wakeChrome(delayMs = 3200) {
+    if (backdrop && backdrop.isFraming()) return;
     chrome.classList.remove('is-immersive');
     scheduleChromeHide(delayMs);
   }
@@ -545,16 +556,47 @@
     scheduleChromeHide(3000);
   });
 
-  el('help').onclick = () => {
+  let helpOpenedByPointer = false;
+  const helpBtn = el('help');
+  helpBtn.addEventListener('pointerdown', () => {
+    helpOpenedByPointer = true;
+  });
+  helpBtn.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      helpOpenedByPointer = false;
+    }
+  });
+  helpBtn.onclick = () => {
     clearTimeout(chromeTimer);
     chrome.classList.remove('is-immersive');
     dialog.showModal();
   };
 
   dialog.addEventListener('close', () => {
-    scheduleChromeHide(2600);
+    const blurInvoker = helpOpenedByPointer;
+    helpOpenedByPointer = false;
+    if (blurInvoker) {
+      if (document.activeElement === helpBtn) helpBtn.blur();
+      queueMicrotask(() => {
+        if (document.activeElement === helpBtn) helpBtn.blur();
+      });
+    }
+    if (!(backdrop && backdrop.isFraming())) {
+      scheduleChromeHide(2600);
+    }
     requestFrame();
   });
+
+  backdrop = typeof createRealBackdrop === 'function' ? createRealBackdrop({
+    slug: 'hourglass',
+    mode: 'webgl',
+    dialog,
+    stageEl: stage,
+    showToast,
+    onChange: () => requestFrame(),
+    onEnterFraming: () => hideChrome(),
+    onExitFraming: () => scheduleChromeHide(2600)
+  }) : null;
 
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -936,7 +978,7 @@
   let activeDrag = null;
   let lastObjectTapMs = -1000;
 
-  globalThis.webAppCanReload = () => !activeDrag && engine.getTopFrac() === 0;
+  globalThis.webAppCanReload = () => !activeDrag && engine.getTopFrac() === 0 && !(backdrop && backdrop.isFraming());
 
   const camState = {
     pos: [0, 0, 7],
@@ -1013,8 +1055,9 @@
 
   function isPointNearHourglass(clientX, clientY) {
     const rect = stage.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
+    const [ox, oy] = backdrop ? backdrop.toObjectClient(clientX, clientY, rect) : [clientX, clientY];
+    const px = ox - rect.left;
+    const py = oy - rect.top;
     const [cx, cy, scale] = worldToScreen(0, 0.05, 0);
     const halfW = 0.72 * scale + 24;
     const halfH = 1.14 * scale + 24;
@@ -1023,15 +1066,19 @@
 
   // --- Pointer & Keyboard Gestures ---
   stage.addEventListener('pointerdown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.button !== undefined && event.button !== 0) return;
     if (activeDrag) return;
     ensureAudioUnlocked();
 
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
     try { stage.setPointerCapture(event.pointerId); } catch {}
     activeDrag = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      startObjY: oy,
       lastY: event.clientY,
       lastMs: performance.now(),
       velY: 0,
@@ -1043,6 +1090,7 @@
   });
 
   stage.addEventListener('pointermove', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.pointerType === 'mouse' && event.buttons === 0 && event.clientY < 76) {
       wakeChrome(3200);
     }
@@ -1050,6 +1098,10 @@
 
     const dx = event.clientX - activeDrag.startX;
     const dy = event.clientY - activeDrag.startY;
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
+    const objDy = oy - activeDrag.startObjY;
+    const effDy = Math.abs(objDy) > Math.abs(dy) ? objDy : dy;
     const nowP = performance.now();
     const dtMs = Math.max(1, nowP - activeDrag.lastMs);
     activeDrag.velY = 0.65 * activeDrag.velY + 0.35 * ((event.clientY - activeDrag.lastY) / dtMs);
@@ -1058,7 +1110,7 @@
 
     if (Math.hypot(dx, dy) > 8) activeDrag.moved = true;
 
-    if (Math.abs(dy) > 9) {
+    if (Math.abs(dy) > 9 || Math.abs(effDy) > 12) {
       if (!activeDrag.dragging3D) {
         activeDrag.dragging3D = true;
         stage.classList.add('is-dragging');
@@ -1066,7 +1118,7 @@
         engine.beginDrag(Date.now());
       }
       const spanPx = Math.max(160, Math.min(viewHeight * 0.42, 300));
-      const angle = (dy / spanPx) * Math.PI * 0.88;
+      const angle = (effDy / spanPx) * Math.PI * 0.88;
       engine.updateDrag(angle, Date.now());
       requestFrame();
     }
@@ -1079,9 +1131,13 @@
     stage.classList.remove('is-dragging');
 
     const dy = event.clientY - drag.startY;
+    const rect = stage.getBoundingClientRect();
+    const [, oy] = backdrop ? backdrop.toObjectClient(event.clientX, event.clientY, rect) : [event.clientX, event.clientY];
+    const objDy = oy - drag.startObjY;
+    const effDy = Math.abs(objDy) > Math.abs(dy) ? objDy : dy;
     if (drag.dragging3D) {
-      const commit = !cancelled && (Math.abs(dy) >= 34 || Math.abs(drag.velY) >= 0.28);
-      const dir = (Math.abs(dy) >= 8 ? dy : drag.velY) >= 0 ? 1 : -1;
+      const commit = !cancelled && (Math.abs(dy) >= 34 || Math.abs(effDy) >= 34 || Math.abs(drag.velY) >= 0.28);
+      const dir = (Math.abs(effDy) >= 8 ? effDy : drag.velY) >= 0 ? 1 : -1;
       engine.endDrag(commit, dir, Date.now());
       if (commit) {
         playFlipTurnWhisper();
@@ -1091,8 +1147,8 @@
       return;
     }
 
-    if (!cancelled && drag.moved && Math.abs(dy) >= 34) {
-      performFlip(dy >= 0 ? 1 : -1, false);
+    if (!cancelled && drag.moved && (Math.abs(dy) >= 34 || Math.abs(effDy) >= 34)) {
+      performFlip(effDy >= 0 ? 1 : -1, false);
       hideChrome();
       return;
     }
@@ -1120,6 +1176,7 @@
   stage.addEventListener('pointercancel', event => finishPointer(event, true));
 
   window.addEventListener('keydown', event => {
+    if (backdrop && backdrop.isFraming()) return;
     if (event.key === 'Tab') {
       chrome.classList.remove('is-immersive');
       scheduleChromeHide(4500);
@@ -1188,6 +1245,15 @@
   uniform float uSandTiltZ;
   uniform float uStreamActive;
   uniform float uTime;
+  uniform int uHasBg;
+  uniform sampler2D uBgSharp;
+  uniform sampler2D uBgBlur;
+  uniform float uBgBlurAmt;
+  uniform vec4 uBgUv;
+  uniform vec4 uObjTrans;
+  uniform vec3 uEnvAvg;
+  uniform vec3 uEnvTop;
+  uniform vec3 uEnvBot;
 
   out vec4 fragColor;
 
@@ -1429,7 +1495,25 @@
     return bestMat != MAT_NONE;
   }
 
-  // Studio Photography Softbox HDR Environment (High contrast negative-fill + crisp stripboxes)
+  vec3 sampleRealBg(vec2 suv, float extraBlur) {
+    vec2 iuv = clamp(suv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+    vec3 s = texture(uBgSharp, iuv).rgb;
+    vec3 b = texture(uBgBlur, iuv).rgb;
+    return mix(s, b, clamp(uBgBlurAmt + extraBlur, 0.0, 1.0));
+  }
+
+  vec2 rayDirToScreenUV(vec3 dirW) {
+    float aspect = uRes.x / max(1.0, uRes.y);
+    float zc = max(0.05, dot(dirW, uCamFwd));
+    float ndcX = dot(dirW, uCamRight) / (zc * uTanHalfFov * aspect);
+    float ndcY = dot(dirW, uCamUp) / (zc * uTanHalfFov);
+    vec2 pObjUv = vec2(ndcX * 0.5 + 0.5, ndcY * 0.5 + 0.5);
+    vec2 pObjFrag = pObjUv * uRes;
+    float objScale = max(0.08, uObjTrans.z);
+    return ((pObjFrag - 0.5 * uRes) * objScale + (vec2(0.5) + uObjTrans.xy) * uRes) / max(vec2(1.0), uRes);
+  }
+
+  // Studio Photography Softbox HDR Environment (High contrast negative-fill + crisp stripboxes + Real Photo Env)
   vec3 evalStudioEnv(vec3 rd) {
     float up = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
     vec3 sky = mix(vec3(0.22, 0.21, 0.195), vec3(0.50, 0.485, 0.458), smoothstep(0.38, 0.92, up));
@@ -1437,12 +1521,13 @@
     float horizonFlag = exp(-pow((rd.y + 0.02) * 6.5, 2.0));
     sky *= (1.0 - 0.52 * horizonFlag);
 
+    vec3 lights = vec3(0.0);
     // Overhead key softbox
     if (rd.y > 0.08) {
       vec2 uv = rd.xz / rd.y;
       vec2 box = abs(uv - vec2(-0.28, 0.34)) - vec2(0.68, 0.46);
       float mask = 1.0 - smoothstep(-0.05, 0.16, max(box.x, box.y));
-      sky += vec3(3.10, 3.02, 2.86) * mask;
+      lights += vec3(3.10, 3.02, 2.86) * mask;
     }
 
     // Crisp left-front vertical glass-contour stripbox & warm right-rear rim stripbox
@@ -1450,10 +1535,20 @@
     vec2 az = normalize(rd.xz + vec2(1e-5));
     float leftStrip = smoothstep(0.84, 0.965, dot(az, normalize(vec2(-0.78, 0.62))));
     float rightStrip = smoothstep(0.87, 0.975, dot(az, normalize(vec2(0.82, 0.57))));
-    sky += vec3(2.85, 2.88, 2.95) * vBand * leftStrip;
-    sky += vec3(1.75, 1.64, 1.46) * vBand * rightStrip;
+    lights += vec3(2.85, 2.88, 2.95) * vBand * leftStrip;
+    lights += vec3(1.75, 1.64, 1.46) * vBand * rightStrip;
 
-    return sky;
+    if (uHasBg == 1) {
+      vec2 ruv = clamp(vec2(0.5 + 0.42 * rd.x, 0.5 + 0.42 * rd.y), 0.02, 0.98);
+      vec2 iuv = clamp(ruv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+      vec3 envTex = pow(texture(uBgBlur, iuv).rgb, vec3(2.2)) * 1.15;
+      vec3 hemi = pow(mix(uEnvBot, uEnvTop, up), vec3(2.2)) * 1.15;
+      vec3 realEnv = mix(hemi, envTex, 0.74);
+      vec3 tint = mix(vec3(1.0), clamp(uEnvAvg * 1.75, vec3(0.58), vec3(1.42)), 0.35);
+      return (realEnv * 0.96 + lights * 0.36) * tint;
+    }
+
+    return sky + lights;
   }
 
   // Seamless Warm Studio Cyclorama Backdrop & Desk Plane (zero hard horizon seam)
@@ -1501,6 +1596,23 @@
     return clamp(mix(coreDark, 1.0, keyShadow) * mix(1.0 - 0.80 * restFactor, 1.0, crevice) + max(0.0, caustic), 0.12, 1.05);
   }
 
+  vec3 evalRealBgSrgbAtRay(vec3 sampleDirFromCam, vec3 roDesk, vec3 rdDesk, float extraBlur) {
+    vec2 suv = rayDirToScreenUV(sampleDirFromCam);
+    vec3 photo = sampleRealBg(suv, extraBlur);
+    if (rdDesk.y < -0.0005) {
+      float td = (Y_DESK - roDesk.y) / rdDesk.y;
+      if (td > 0.001 && td < 16.0) {
+        vec3 pDesk = roDesk + rdDesk * td;
+        float occ = deskShadowAndAO(pDesk);
+        float distFade = 1.0 - smoothstep(1.30, 2.75, length(pDesk.xz));
+        float shMul = mix(1.0, min(1.0, occ), distFade);
+        float caustic = max(0.0, occ - 1.0) * distFade;
+        photo = photo * shMul + vec3(1.0, 0.92, 0.74) * caustic * (0.30 + 0.70 * dot(photo, vec3(0.3333)));
+      }
+    }
+    return clamp(photo, 0.0, 1.0);
+  }
+
   vec3 shadeDesk(vec3 p, vec3 roW, vec3 rdW) {
     vec3 cyc = evalBackdrop(roW, rdW);
     float distXZ = length(p.xz * vec2(0.52, 0.62));
@@ -1536,9 +1648,10 @@
     vec3 h = normalize(keyL + vDirW);
     float spec = pow(max(0.0, dot(nW, h)), 36.0) * (1.0 - rough) * 0.42;
     float fres = 0.04 + 0.32 * pow(1.0 - max(0.0, dot(nW, vDirW)), 4.0);
-    vec3 envSatin = evalStudioEnv(reflect(-vDirW, nW)) * 0.12 * fres;
+    vec3 envSatin = evalStudioEnv(reflect(-vDirW, nW)) * (uHasBg == 1 ? 0.22 : 0.12) * fres;
+    vec3 envTint = uHasBg == 1 ? mix(vec3(1.0), clamp(uEnvAvg * 1.70, vec3(0.68), vec3(1.32)), 0.26) : vec3(1.0);
 
-    return col * diff * 2.15 + vec3(0.96, 0.88, 0.76) * spec + envSatin;
+    return (col * diff * 2.15 + vec3(0.96, 0.88, 0.76) * spec) * envTint + envSatin;
   }
 
   // Polished Machined Brass Shading (F0 = warm gold-brass)
@@ -1557,9 +1670,10 @@
     return (env * fres * 0.88 + vec3(1.0, 0.93, 0.76) * glint) * capAO;
   }
 
-  // Trace background behind or outside glass (Frame + Studio Desk + Seamless Backdrop)
-  vec3 traceSceneBehind(vec3 roW, vec3 rdW, out float hitTW) {
+  // Trace background behind or outside glass (Frame + Studio Desk + Seamless Backdrop / Real Photo)
+  vec3 traceSceneBehind(vec3 roW, vec3 rdW, vec3 sampleDirFromCam, float extraBlur, out float hitTW, out bool hitOpaqueFrame) {
     hitTW = 1e9;
+    hitOpaqueFrame = false;
     vec3 roBody = rotFlip(roW - vec3(0.0, uCenterY, 0.0), -uBodyAngle);
     vec3 rdBody = rotFlip(rdW, -uBodyAngle);
 
@@ -1576,10 +1690,15 @@
 
     if (hitF && (tDesk < 0.0 || tFrame < tDesk)) {
       hitTW = tFrame;
+      hitOpaqueFrame = true;
       vec3 pL = roBody + rdBody * tFrame;
       vec3 nW = rotFlip(nFrameL, uBodyAngle);
       if (mFrame == MAT_BRASS) return shadeBrass(pL, nW, -rdW);
       return shadeWalnut(pL, nW, -rdW);
+    }
+    if (uHasBg == 1) {
+      vec3 realSrgb = evalRealBgSrgbAtRay(sampleDirFromCam, roW, rdW, extraBlur);
+      return pow(realSrgb, vec3(2.2)) * 1.18;
     }
     if (tDesk > 0.0) {
       hitTW = tDesk;
@@ -1687,6 +1806,9 @@
       lit += vec3(1.45, 1.36, 1.15) * glint;
     }
 
+    if (uHasBg == 1) {
+      lit *= mix(vec3(1.0), clamp(uEnvAvg * 1.70, vec3(0.72), vec3(1.28)), 0.22);
+    }
     return lit;
   }
 
@@ -1750,14 +1872,18 @@
   }
 
   void main() {
-    vec2 ndc = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
+    float objScale = max(0.08, uObjTrans.z);
+    vec2 objFrag = (gl_FragCoord.xy - (vec2(0.5) + uObjTrans.xy) * uRes) / objScale + 0.5 * uRes;
+    vec2 ndc = (objFrag / max(vec2(1.0), uRes)) * 2.0 - 1.0;
     float aspect = uRes.x / max(1.0, uRes.y);
     vec3 roW = uCamPos;
     vec3 rdW = normalize(uCamFwd + ndc.x * aspect * uTanHalfFov * uCamRight + ndc.y * uTanHalfFov * uCamUp);
 
     // 1. Trace opaque structural scene first (Front/Rear Pillars, Walnut Caps, Studio Desk)
     float tOpaqueW;
-    vec3 baseCol = traceSceneBehind(roW, rdW, tOpaqueW);
+    bool hitPrimaryFrame;
+    vec3 baseCol = traceSceneBehind(roW, rdW, rdW, 0.0, tOpaqueW, hitPrimaryFrame);
+    float objectCoverage = hitPrimaryFrame ? 1.0 : 0.0;
 
     // 2. Transform ray into upright-aligned sand/glass chamber frame (rotated by uRelTilt)
     vec3 roS = rotFlip(roW - vec3(0.0, uCenterY, 0.0), -uRelTilt);
@@ -1785,9 +1911,13 @@
         float glassWallThick = entersCavity
           ? ((tIn1 - tOut1) + (tOut2 - tIn2))
           : (tOut2 - tOut1);
-        vec3 refrDirW = normalize(rdW - (nOut1W * 0.065 + nOut2W * 0.035) * clamp(glassWallThick * 3.2, 0.15, 1.25));
+        float refrScale = uHasBg == 1 ? 1.45 : 1.0;
+        vec3 refrDirW = normalize(rdW - (nOut1W * 0.065 + nOut2W * 0.035) * refrScale * clamp(glassWallThick * 3.2, 0.15, 1.25));
+        vec3 pExitW = roW + rdW * tOut2;
+        vec3 refrSampleDir = normalize((pExitW + refrDirW * 2.35) - uCamPos);
         float dummyT;
-        vec3 behindGlassCol = traceSceneBehind(roW + rdW * tOut2, refrDirW, dummyT);
+        bool dummyFrame;
+        vec3 behindGlassCol = traceSceneBehind(pExitW, refrDirW, refrSampleDir, 0.04 * clamp(glassWallThick * 2.4, 0.2, 1.0), dummyT, dummyFrame);
 
         // Ultra-pure borosilicate transmission (no milky haze; slight jewel depth only in thick pinched waist)
         vec3 beerTint = exp(-vec3(0.11, 0.065, 0.072) * glassWallThick);
@@ -1912,13 +2042,19 @@
 
         // Smooth subpixel silhouette anti-aliasing at outer glass tangent
         float rimAA = smoothstep(0.0, 0.09, ndv1);
-        baseCol = mix(baseCol, glassCol, clamp(rimAA * 0.94 + 0.06, 0.0, 1.0));
+        float glassMask = clamp(rimAA * 0.94 + 0.06, 0.0, 1.0);
+        baseCol = mix(baseCol, glassCol, glassMask);
+        objectCoverage = max(objectCoverage, glassMask);
       }
     }
 
-    // ACES Filmic Tone Mapping + sRGB Gamma + 1-LSB Dither
+    // ACES Filmic Tone Mapping + sRGB Gamma + Direct sRGB Real Photo Shadow-Catcher Bypass + 1-LSB Dither
     vec3 col = acesTonemap(baseCol * 1.05);
     col = pow(col, vec3(1.0 / 2.2));
+    if (uHasBg == 1) {
+      vec3 directBgSrgb = evalRealBgSrgbAtRay(rdW, roW, rdW, 0.0);
+      col = mix(directBgSrgb, col, objectCoverage);
+    }
     float dither = (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
     fragColor = vec4(clamp(col + dither, 0.0, 1.0), 1.0);
   }`;
@@ -1986,7 +2122,16 @@
             uBotVol: u('uBotVol'),
             uSandTiltZ: u('uSandTiltZ'),
             uStreamActive: u('uStreamActive'),
-            uTime: u('uTime')
+            uTime: u('uTime'),
+            uHasBg: u('uHasBg'),
+            uBgSharp: u('uBgSharp'),
+            uBgBlur: u('uBgBlur'),
+            uBgBlurAmt: u('uBgBlurAmt'),
+            uBgUv: u('uBgUv'),
+            uObjTrans: u('uObjTrans'),
+            uEnvAvg: u('uEnvAvg'),
+            uEnvTop: u('uEnvTop'),
+            uEnvBot: u('uEnvBot')
           };
           return;
         }
@@ -2060,6 +2205,29 @@
     gl.uniform1f(glUniforms.uSandTiltZ, snap.sandTiltZ);
     gl.uniform1f(glUniforms.uStreamActive, snap.streamActive);
     gl.uniform1f(glUniforms.uTime, timeSec);
+    if (backdrop) {
+      backdrop.bindWebGLTextures(gl, 0, 1);
+      const bu = backdrop.getWebGLUniforms(stage.width, stage.height);
+      gl.uniform1i(glUniforms.uHasBg, bu.active ? 1 : 0);
+      gl.uniform1i(glUniforms.uBgSharp, 0);
+      gl.uniform1i(glUniforms.uBgBlur, 1);
+      gl.uniform1f(glUniforms.uBgBlurAmt, bu.blur);
+      gl.uniform4fv(glUniforms.uBgUv, bu.uvTrans);
+      gl.uniform4fv(glUniforms.uObjTrans, bu.objTrans);
+      gl.uniform3fv(glUniforms.uEnvAvg, bu.envAvg);
+      gl.uniform3fv(glUniforms.uEnvTop, bu.envTop);
+      gl.uniform3fv(glUniforms.uEnvBot, bu.envBot);
+    } else {
+      gl.uniform1i(glUniforms.uHasBg, 0);
+      gl.uniform1i(glUniforms.uBgSharp, 0);
+      gl.uniform1i(glUniforms.uBgBlur, 1);
+      gl.uniform1f(glUniforms.uBgBlurAmt, 0);
+      gl.uniform4f(glUniforms.uBgUv, 1, 1, 0, 0);
+      gl.uniform4f(glUniforms.uObjTrans, 0, 0, 1, 0);
+      gl.uniform3f(glUniforms.uEnvAvg, 0.55, 0.53, 0.50);
+      gl.uniform3f(glUniforms.uEnvTop, 0.64, 0.65, 0.67);
+      gl.uniform3f(glUniforms.uEnvBot, 0.46, 0.42, 0.37);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -2069,14 +2237,22 @@
     ctx2d.save();
     ctx2d.scale(pixelRatio, pixelRatio);
 
-    const bgGrad = ctx2d.createRadialGradient(
-      viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
-      viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.76
-    );
-    bgGrad.addColorStop(0, '#dbd5cc');
-    bgGrad.addColorStop(1, '#a39d93');
-    ctx2d.fillStyle = bgGrad;
-    ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    const hasRealBg = Boolean(backdrop && backdrop.draw2DBackground(ctx2d, viewWidth, viewHeight, false));
+    if (!hasRealBg) {
+      const bgGrad = ctx2d.createRadialGradient(
+        viewWidth * 0.48, viewHeight * 0.44, viewHeight * 0.06,
+        viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.76
+      );
+      bgGrad.addColorStop(0, '#dbd5cc');
+      bgGrad.addColorStop(1, '#a39d93');
+      ctx2d.fillStyle = bgGrad;
+      ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    }
+
+    const pose = backdrop && backdrop.isActive() ? backdrop.getPose() : { objX: 0, objY: 0, objScale: 1 };
+    ctx2d.translate(viewWidth * (0.5 + (pose.objX || 0)), viewHeight * (0.5 + (pose.objY || 0)));
+    ctx2d.scale(pose.objScale || 1, pose.objScale || 1);
+    ctx2d.translate(-viewWidth * 0.5, -viewHeight * 0.5);
 
     const [cx, cy, sc] = worldToScreen(0, centerY, 0);
 

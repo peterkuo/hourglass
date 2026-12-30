@@ -56,7 +56,7 @@ const messages = {
     "fullscreenEnter": "Full screen",
     "fullscreenExit": "Exit full screen",
     "guideTitle": "How to interact",
-    "guideBody": "Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb; tap empty background anytime to show or hide the top bar.",
+    "guideBody": "Swipe up or down anywhere—or double-tap the hourglass—to turn it over smoothly in 3D. Flipping partway conserves the exact sand volume in each bulb. You can also import a real photo as the backdrop here (or drag and drop / paste an image), align desk framing and depth-of-field blur, and lock it in place. Tap empty background anytime to show or hide the top bar.",
     "audioHint": "On phones and tablets, turn off Silent mode to hear the soft sand whisper and singing chime when the last grain falls. Keys: F or Space flips, M toggles sound.",
     "shareText": "Hourglass — a crystal-clear borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand."
   },
@@ -115,7 +115,7 @@ const messages = {
     "fullscreenEnter": "全螢幕沉浸",
     "fullscreenExit": "退出全螢幕",
     "guideTitle": "把玩方式",
-    "guideBody": "在畫面上下滑動拖曳，或雙擊沙漏本體，即可將整座沙漏以 3D 慣性平順翻轉 180°。中途翻轉時上下沙室體積嚴格守恆；輕點空白背景可隨時喚回或隱藏頂列。",
+    "guideBody": "在畫面上下滑動拖曳，或雙擊沙漏本體，即可將整座沙漏以 3D 慣性平順翻轉 180°，中途翻轉時上下沙室體積嚴格守恆。亦可在說明選單匯入實景照片當背景（支援拖放或貼上圖片），透過「調整構圖」對齊桌面位置與景深柔焦後鎖定，讓沙漏自然融入真實環境。輕點空白背景可隨時喚回或隱藏頂列。",
     "audioHint": "手機與平板請關閉實體靜音鍵，即可聽見細沙擦過玻璃的微風聲與流盡時的溫潤磬音。鍵盤：F 或空白鍵翻轉、M 切換靜音。",
     "shareText": "沙漏 — 晶瑩吹製玻璃、黑胡桃木與黃銅立柱的無字實物沙漏，感受真實體積守恆流沙與溫潤清音。"
   },
@@ -174,7 +174,7 @@ const messages = {
     "fullscreenEnter": "全屏沉浸",
     "fullscreenExit": "退出全屏",
     "guideTitle": "把玩方式",
-    "guideBody": "在画面上下滑动拖拽，或双击沙漏本体，即可将整座沙漏以 3D 惯性平顺翻转 180°。中途翻转时上下沙室体积严格守恒；轻点空白处可随时唤回或隐藏顶栏。",
+    "guideBody": "在画面上下滑动拖拽，或双击沙漏本体，即可将整座沙漏以 3D 惯性平顺翻转 180°，中途翻转时上下沙室体积严格守恒。亦可在说明菜单导入实景照片作为背景（支持拖放或粘贴图片），通过“调整构图”对齐桌面位置与景深柔焦后锁定，让沙漏自然融入真实环境。轻点空白处可随时唤回或隐藏顶栏。",
     "audioHint": "手机与平板请关闭实体静音键，即可听见细沙擦过玻璃的微风声与流尽时的温润磬音。键盘：F 或空格键翻转、M 切换静音。",
     "shareText": "沙漏 — 晶莹吹制玻璃、黑胡桃木与黄铜立柱的无字实物沙漏，感受真实体积守恒流沙与温润清音。"
   },
@@ -233,7 +233,7 @@ const messages = {
     "fullscreenEnter": "全画面表示",
     "fullscreenExit": "全画面を終了",
     "guideTitle": "使い方",
-    "guideBody": "画面を上下にスワイプするか本体をダブルタップすると、砂時計が滑らかに180度回転します。途中で返しても上下の砂量は正確に保たれ、余白をタップすると上部バーの表示・非表示を切り替えられます。",
+    "guideBody": "画面を上下にスワイプするか本体をダブルタップすると、砂時計が滑らかに180度回転し、途中で返しても上下の砂量は正確に保たれます。このメニューから実景写真を背景に読み込むこともでき（画像のドラッグ＆ドロップや貼り付けにも対応）、「構図を調整」で机の位置と背景ぼかしを合わせて固定できます。余白をタップすると上部バーの表示・非表示を切り替えられます。",
     "audioHint": "スマートフォンではマナーモードを解除すると、かすかな砂の音と落ちきったときの澄んだ余韻が聞こえます。キー操作：F または Space で反転、M で消音。",
     "shareText": "砂時計 — 透明な吹きガラスと黒胡桃・真鍮で仕立てた、文字のない静かな実物感の砂時計。"
   },
@@ -292,7 +292,7 @@ const messages = {
     "fullscreenEnter": "전체 화면",
     "fullscreenExit": "전체 화면 종료",
     "guideTitle": "조작 방법",
-    "guideBody": "화면을 위아래로 쓸어 넘기거나 모래시계를 두 번 탭하면 3D로 부드럽게 뒤집힙니다. 도중에 뒤집어도 위아래 모래 부피가 정확히 보존되며, 빈 배경을 탭하면 상단 바를 표시하거나 숨깁니다.",
+    "guideBody": "화면을 위아래로 쓸어 넘기거나 모래시계를 두 번 탭하면 3D로 부드럽게 뒤집히며, 도중에 뒤집어도 위아래 모래 부피가 정확히 보존됩니다. 도움말 메뉴에서 실제 사진을 배경으로 불러오고(드래그 앤 드롭·붙여넣기 지원) 구도와 배경 흐림을 책상에 맞춰 잠글 수도 있습니다. 빈 배경을 탭하면 상단 바를 표시하거나 숨깁니다.",
     "audioHint": "휴대폰과 태블릿에서는 무음 모드를 해제해야 잔잔한 모래 소리와 마지막 모래알이 떨어질 때의 맑은 울림이 들립니다. 키보드: F 또는 Space 뒤집기, M 음소거.",
     "shareText": "모래시계 — 투명한 붕규산 유리와 호두나무, 황동 기둥으로 빚은 실물 감각의 모래시계."
   },
@@ -351,7 +351,7 @@ const messages = {
     "fullscreenEnter": "Pantalla completa",
     "fullscreenExit": "Salir de pantalla completa",
     "guideTitle": "Cómo interactuar",
-    "guideBody": "Desliza hacia arriba o abajo en cualquier punto —o toca dos veces el reloj— para darle la vuelta suavemente en 3D. Al girarlo a mitad conserva el volumen exacto de arena; toca el fondo vacío para mostrar u ocultar la barra superior.",
+    "guideBody": "Desliza hacia arriba o abajo en cualquier punto —o toca dos veces el reloj— para darle la vuelta suavemente en 3D; al girarlo a mitad conserva el volumen exacto de arena. También puedes importar una foto real como fondo desde este menú (o arrastrar y pegar una imagen), ajustar el encuadre sobre tu mesa y el desenfoque, y bloquearlo. Toca el fondo vacío para mostrar u ocultar la barra superior.",
     "audioHint": "En móviles y tabletas, desactiva el modo silencio para oír el roce de la arena y el timbre final. Teclas: F o Espacio girar, M sonido.",
     "shareText": "Reloj de arena — vidrio borosilicato cristalino, nogal negro y latón pulido con flujo de arena real."
   },
@@ -410,7 +410,7 @@ const messages = {
     "fullscreenEnter": "Tela cheia",
     "fullscreenExit": "Sair da tela cheia",
     "guideTitle": "Como interagir",
-    "guideBody": "Deslize para cima ou para baixo — ou toque duas vezes na ampulheta — para virá-la suavemente em 3D. Virar no meio preserva o volume exato de areia em cada câmara; toque no fundo vazio para mostrar ou ocultar a barra superior.",
+    "guideBody": "Deslize para cima ou para baixo — ou toque duas vezes na ampulheta — para virá-la suavemente em 3D; virar no meio preserva o volume exato de areia em cada câmara. Você também pode importar uma foto real como fundo neste menu (ou arrastar e colar uma imagem), alinhar o enquadramento à mesa com desfoque de profundidade e bloquear. Toque no fundo vazio para mostrar ou ocultar a barra superior.",
     "audioHint": "No celular ou tablet, desative o modo silencioso para ouvir o sussurro da areia e o toque ao terminar. Teclas: F ou Espaço virar, M som.",
     "shareText": "Ampulheta — vidro borossilicato cristalino, nogueira escura e latão polido com fluxo físico de areia."
   },
@@ -469,7 +469,7 @@ const messages = {
     "fullscreenEnter": "Plein écran",
     "fullscreenExit": "Quitter le plein écran",
     "guideTitle": "Comment manipuler",
-    "guideBody": "Glissez vers le haut ou le bas — ou touchez deux fois le sablier — pour le retourner en douceur en 3D. Un retournement en cours conserve exactement le volume de sable ; touchez le fond pour afficher ou masquer la barre supérieure.",
+    "guideBody": "Glissez vers le haut ou le bas — ou touchez deux fois le sablier — pour le retourner en douceur en 3D ; un retournement en cours conserve exactement le volume de sable. Vous pouvez aussi importer une photo réelle en arrière-plan depuis ce menu (ou glisser-déposer / coller une image), ajuster le cadrage sur votre bureau et le flou de profondeur, puis verrouiller. Touchez le fond pour afficher ou masquer la barre supérieure.",
     "audioHint": "Sur mobile, désactivez le mode silencieux pour entendre le souffle du sable et la résonance finale. Clavier : F ou Espace retourner, M son.",
     "shareText": "Sablier — verre borosilicate limpide, noyer noir et laiton poli au sable parfaitement conservé."
   },
@@ -528,7 +528,7 @@ const messages = {
     "fullscreenEnter": "Vollbild",
     "fullscreenExit": "Vollbild beenden",
     "guideTitle": "Bedienung",
-    "guideBody": "Streiche nach oben oder unten — oder tippe doppelt auf die Sanduhr —, um sie sanft in 3D zu wenden. Auch beim vorzeitigen Wenden bleibt das Sandvolumen exakt erhalten; ein Tipp ins Leere blendet die Kopfleiste ein oder aus.",
+    "guideBody": "Streiche nach oben oder unten — oder tippe doppelt auf die Sanduhr —, um sie sanft in 3D zu wenden; auch beim vorzeitigen Wenden bleibt das Sandvolumen exakt erhalten. In diesem Menü kannst du zudem ein echtes Foto als Hintergrund importieren (auch per Drag-and-drop oder Einfügen), Bildausschnitt sowie Tiefenunschärfe am Tisch ausrichten und sperren. Ein Tipp ins Leere blendet die Kopfleiste ein oder aus.",
     "audioHint": "Auf Smartphones den Stummmodus ausschalten, um das feine Sandrauschen und den Endklang zu hören. Tasten: F oder Leertaste wenden, M Ton.",
     "shareText": "Sanduhr — klares Borosilikatglas, Schwarznuss und Messing mit volumengetreuem Quarzsand."
   },
@@ -587,7 +587,7 @@ const messages = {
     "fullscreenEnter": "Schermo intero",
     "fullscreenExit": "Esci da schermo intero",
     "guideTitle": "Come interagire",
-    "guideBody": "Scorri verso l’alto o il basso — o tocca due volte la clessidra — per capovolgerla con fluidità in 3D. Il capovolgimento intermedio conserva esattamente il volume di sabbia; tocca lo sfondo per mostrare o nascondere la barra superiore.",
+    "guideBody": "Scorri verso l’alto o il basso — o tocca due volte la clessidra — per capovolgerla con fluidità in 3D; il capovolgimento intermedio conserva esattamente il volume di sabbia. Da questo menu puoi anche importare una foto reale come sfondo (o trascinare e incollare un’immagine), regolare l’inquadratura sul tavolo e la sfocatura, quindi bloccarla. Tocca lo sfondo per mostrare o nascondere la barra superiore.",
     "audioHint": "Su telefono o tablet disattiva il silenzioso per sentire il fruscio della sabbia e il tocco finale. Tasti: F o Spazio capovolge, M audio.",
     "shareText": "Clessidra — vetro borosilicato limpido, noce nero e ottone lucido con sabbia a volume reale."
   },
@@ -646,7 +646,7 @@ const messages = {
     "fullscreenEnter": "Полный экран",
     "fullscreenExit": "Выйти из полного экрана",
     "guideTitle": "Как взаимодействовать",
-    "guideBody": "Проведите вверх или вниз — либо дважды коснитесь часов — чтобы плавно перевернуть их в 3D. При перевороте на полпути объём песка в колбах точно сохраняется; касание фона скрывает или возвращает верхнюю панель.",
+    "guideBody": "Проведите вверх или вниз — либо дважды коснитесь часов — чтобы плавно перевернуть их в 3D; при перевороте на полпути объём песка в колбах точно сохраняется. В этом меню также можно загрузить реальное фото в качестве фона (поддерживаются перетаскивание и вставка), выровнять композицию по столу, настроить размытие глубины и закрепить. Касание фона скрывает или возвращает верхнюю панель.",
     "audioHint": "На телефоне отключите беззвучный режим, чтобы слышать тихий шорох песка и мягкий звон в конце. Клавиши: F или Пробел переворот, M звук.",
     "shareText": "Песочные часы — прозрачное боросиликатное стекло, чёрный орех и латунь с точным сохранением объёма песка."
   },
@@ -705,7 +705,7 @@ const messages = {
     "fullscreenEnter": "Tam ekran",
     "fullscreenExit": "Tam ekrandan çık",
     "guideTitle": "Nasıl kullanılır",
-    "guideBody": "Kum saatini 3B olarak yumuşakça çevirmek için yukarı veya aşağı kaydırın ya da çift dokunun. Yarıda çevirdiğinizde kum hacmi birebir korunur; üst çubuğu göstermek veya gizlemek için boş alana dokunun.",
+    "guideBody": "Kum saatini 3B olarak yumuşakça çevirmek için yukarı veya aşağı kaydırın ya da çift dokunun; yarıda çevirdiğinizde kum hacmi birebir korunur. Ayrıca bu menüden gerçek bir fotoğrafı arka plan olarak içe aktarabilir (sürükleyip bırakma veya yapıştırma desteklenir), masa hizasını ve alan derinliği bulanıklığını ayarlayıp kilitleyebilirsiniz. Üst çubuğu göstermek veya gizlemek için boş alana dokunun.",
     "audioHint": "Telefon ve tablette kum fısıltısını ve bitiş tınısını duymak için sessiz modu kapatın. Tuşlar: F veya Boşluk çevir, M ses.",
     "shareText": "Kum Saati — berrak borosilikat cam, siyah ceviz ve pirinçten gerçekçi hacim korumalı kum saati."
   },
@@ -764,7 +764,7 @@ const messages = {
     "fullscreenEnter": "ملء الشاشة",
     "fullscreenExit": "إنهاء ملء الشاشة",
     "guideTitle": "طريقة التفاعل",
-    "guideBody": "اسحب لأعلى أو لأسفل — أو انقر مرتين على الساعة الرملية — لقلبها بسلاسة ثلاثية الأبعاد. عند قلبها في المنتصف يُحفظ حجم الرمل بدقة بين الحجرتين؛ والمس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه.",
+    "guideBody": "اسحب لأعلى أو لأسفل — أو انقر مرتين على الساعة الرملية — لقلبها بسلاسة ثلاثية الأبعاد، مع حفظ حجم الرمل بدقة بين الحجرتين. يمكنك أيضًا استيراد صورة حقيقية كخلفية من هذه القائمة (أو سحب صورة وإفلاتها أو لصقها)، وضبط التموضع على المكتب وعزل الخلفية ثم قفله. المس الخلفية الفارغة لإظهار الشريط العلوي أو إخفائه.",
     "audioHint": "على الهاتف أو الجهاز اللوحي، أوقف الوضع الصامت لسماع همس الرمل والرنين الهادئ عند آخر حبّة. المفاتيح: F أو المسافة للقلب، M للصوت.",
     "shareText": "ساعة رملية — زجاج بوروسيليكات صافٍ وخشب الجوز الأسود والنحاس المصقول بانسياب رمل واقعي."
   },
@@ -823,7 +823,7 @@ const messages = {
     "fullscreenEnter": "फ़ुल स्क्रीन",
     "fullscreenExit": "फ़ुल स्क्रीन से बाहर",
     "guideTitle": "कैसे चलाएँ",
-    "guideBody": "रेतघड़ी को 3D में सहजता से पलटने के लिए ऊपर या नीचे स्वाइप करें या उस पर दो बार टैप करें। बीच में पलटने पर भी दोनों कक्षों में रेत का आयतन पूरी तरह संरक्षित रहता है; ऊपरी पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें।",
+    "guideBody": "रेतघड़ी को 3D में सहजता से पलटने के लिए ऊपर या नीचे स्वाइप करें या उस पर दो बार टैप करें; बीच में पलटने पर भी दोनों कक्षों में रेत का आयतन पूरी तरह संरक्षित रहता है। आप इस मेन्यू से असली फ़ोटो को पृष्ठभूमि के रूप में आयात भी कर सकते हैं (ड्रैग-एंड-ड्रॉप या पेस्ट समर्थित), मेज़ के अनुसार फ़्रेम व गहराई का धुँधलापन मिलाकर लॉक कर सकते हैं। ऊपरी पट्टी दिखाने या छिपाने के लिए खाली जगह पर टैप करें।",
     "audioHint": "फ़ोन पर रेत की हल्की सरसराहट और अंतिम कण गिरने की मधुर ध्वनि सुनने के लिए साइलेंट मोड बंद करें। कुंजियाँ: F या Space पलटें, M ध्वनि।",
     "shareText": "रेतघड़ी — पारदर्शी काँच, अखरोट की लकड़ी और पीतल से बनी जीवंत रेतघड़ी।"
   },
@@ -882,7 +882,7 @@ const messages = {
     "fullscreenEnter": "পূর্ণ স্ক্রিন",
     "fullscreenExit": "পূর্ণ স্ক্রিন বন্ধ করুন",
     "guideTitle": "কীভাবে ব্যবহার করবেন",
-    "guideBody": "বালিঘড়িটি 3D-তে মসৃণভাবে উল্টাতে উপরে বা নিচে সোয়াইপ করুন অথবা দুইবার ট্যাপ করুন। মাঝপথে উল্টালেও দুই প্রকোষ্ঠের বালির আয়তন নিখুঁত থাকে; উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন।",
+    "guideBody": "বালিঘড়িটি 3D-তে মসৃণভাবে উল্টাতে উপরে বা নিচে সোয়াইপ করুন অথবা দুইবার ট্যাপ করুন; মাঝপথে উল্টালেও দুই প্রকোষ্ঠের বালির আয়তন নিখুঁত থাকে। এই মেনু থেকে বাস্তব ছবি পটভূমি হিসেবে যোগ করতেও পারেন (ড্র্যাগ-অ্যান্ড-ড্রপ বা পেস্ট সমর্থিত), টেবিলের অবস্থান ও গভীরতার ঝাপসাভাব মিলিয়ে লক করতে পারেন। উপরের বার দেখাতে বা লুকাতে ফাঁকা জায়গায় ট্যাপ করুন।",
     "audioHint": "ফোনে বালির মৃদু খসখস ও শেষ দানার সুর শুনতে সাইলেন্ট মোড বন্ধ রাখুন। কীবোর্ড: F বা Space উল্টান, M শব্দ।",
     "shareText": "বালিঘড়ি — স্বচ্ছ বোরোসিলিকেট কাচ, আখরোট কাঠ ও পিতলের বাস্তবধর্মী বালিঘড়ি।"
   },
@@ -941,7 +941,7 @@ const messages = {
     "fullscreenEnter": "Layar penuh",
     "fullscreenExit": "Keluar layar penuh",
     "guideTitle": "Cara berinteraksi",
-    "guideBody": "Geser ke atas atau bawah — atau ketuk dua kali jam pasir — untuk membaliknya secara mulus dalam 3D. Membalik di tengah jalan tetap menjaga volume pasir secara presisi; ketuk latar kosong untuk menampilkan atau menyembunyikan bilah atas.",
+    "guideBody": "Geser ke atas atau bawah — atau ketuk dua kali jam pasir — untuk membaliknya secara mulus dalam 3D; membalik di tengah jalan tetap menjaga volume pasir secara presisi. Anda juga dapat mengimpor foto asli sebagai latar dari menu ini (mendukung seret-lepas atau tempel gambar), menyesuaikan komposisi meja dan blur kedalaman, lalu menguncinya. Ketuk latar kosong untuk menampilkan atau menyembunyikan bilah atas.",
     "audioHint": "Di ponsel atau tablet, matikan mode senyap agar desir halus pasir dan denting akhir terdengar. Tombol: F atau Spasi balik, M suara.",
     "shareText": "Jam Pasir — kaca borosilikat jernih, kayu kenari hitam, dan kuningan dengan aliran pasir fisik."
   },
@@ -1000,7 +1000,7 @@ const messages = {
     "fullscreenEnter": "Toàn màn hình",
     "fullscreenExit": "Thoát toàn màn hình",
     "guideTitle": "Cách tương tác",
-    "guideBody": "Vuốt lên hoặc xuống — hoặc chạm đúp vào đồng hồ cát — để lật mượt mà trong không gian 3D. Lật giữa chừng vẫn bảo toàn chính xác thể tích cát ở hai bầu; chạm vùng trống để hiện hoặc ẩn thanh trên.",
+    "guideBody": "Vuốt lên hoặc xuống — hoặc chạm đúp vào đồng hồ cát — để lật mượt mà trong không gian 3D; lật giữa chừng vẫn bảo toàn chính xác thể tích cát ở hai bầu. Bạn cũng có thể nhập ảnh thật làm phông nền ngay trong trình đơn này (hỗ trợ kéo thả hoặc dán ảnh), căn chỉnh bố cục mặt bàn cùng độ mờ chiều sâu rồi khóa cố định. Chạm vùng trống để hiện hoặc ẩn thanh trên.",
     "audioHint": "Trên điện thoại, hãy tắt chế độ im lặng để nghe tiếng cát lướt nhẹ và tiếng chuông ngân khi hạt cuối rơi xuống. Phím: F hoặc Space lật, M âm thanh.",
     "shareText": "Đồng hồ cát — thủy tinh borosilicate trong suốt, gỗ óc chó đen và đồng thau với dòng cát bảo toàn thể tích."
   },
@@ -1059,7 +1059,7 @@ const messages = {
     "fullscreenEnter": "เต็มหน้าจอ",
     "fullscreenExit": "ออกจากเต็มหน้าจอ",
     "guideTitle": "วิธีเล่น",
-    "guideBody": "ปัดขึ้นหรือลงที่ใดก็ได้ — หรือแตะสองครั้งที่นาฬิกาทราย — เพื่อพลิกกลับ 3 มิติอย่างนุ่มนวล การพลิกกลางคันจะคงปริมาตรทรายในกระเปาะทั้งสองอย่างแม่นยำ แตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน",
+    "guideBody": "ปัดขึ้นหรือลงที่ใดก็ได้ — หรือแตะสองครั้งที่นาฬิกาทราย — เพื่อพลิกกลับ 3 มิติอย่างนุ่มนวล โดยคงปริมาตรทรายในกระเปาะทั้งสองอย่างแม่นยำ คุณยังสามารถนำเข้าภาพถ่ายจริงเป็นพื้นหลังจากเมนูนี้ (รองรับการลากวางหรือวางรูปภาพ) ปรับจัดองค์ประกอบให้ตรงพื้นโต๊ะพร้อมความเบลอระยะชัดลึกแล้วล็อกไว้ได้ แตะพื้นที่ว่างเพื่อแสดงหรือซ่อนแถบด้านบน",
     "audioHint": "บนมือถือหรือแท็บเล็ต โปรดปิดโหมดเงียบเพื่อฟังเสียงทรายเสียดแก้วเบา ๆ และเสียงกังวานเมื่อเม็ดสุดท้ายตกลง ปุ่มลัด: F หรือ Space พลิก, M เสียง",
     "shareText": "นาฬิกาทราย — แก้วบอโรซิลิเกตใสแจ๋ว ไม้วอลนัตดำ และเสาทองเหลืองขัดเงาพร้อมเม็ดทรายสมจริง"
   }
