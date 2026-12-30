@@ -7,21 +7,12 @@
   <meta name="theme-color" content="#c8c2b8">
   <meta name="description" content="Hourglass — a tactile full-screen borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand and gentle acoustics.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hourglass">
+  <meta property="og:title" content="Walnut Hourglass">
   <meta property="og:description" content="Hourglass — a tactile full-screen borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand and gentle acoustics.">
-  <title>Hourglass</title>
+  <title>Walnut Hourglass</title>
   <script>
     (() => {
-      const titles = {
-        en: 'Hourglass', 'zh-TW': '\u6c99\u6f0f', 'zh-CN': '\u6c99\u6f0f',
-        ja: '\u7802\u6642\u8a08', ko: '\ubaa8\ub798\uc2dc\uacc4',
-        es: 'Reloj de arena', pt: 'Ampulheta', fr: 'Sablier',
-        de: 'Sanduhr', it: 'Clessidra', ru: '\u041f\u0435\u0441\u043e\u0447\u043d\u044b\u0435 \u0447\u0430\u0441\u044b',
-        tr: 'Kum Saati', ar: '\u0633\u0627\u0639\u0629 \u0631\u0645\u0644\u064a\u0629',
-        hi: '\u0930\u0947\u0924\u0918\u0921\u093c\u0940',
-        bn: '\u09ac\u09be\u09b2\u09bf\u0998\u09a1\u09bc\u09bf',
-        id: 'Jam Pasir', vi: '\u0110\u1ed3ng h\u1ed3 c\u00e1t', th: '\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e17\u0e23\u0e32\u0e22'
-      };
+      const titles = {"en":"Walnut Hourglass","zh-TW":"胡桃木沙漏","zh-CN":"胡桃木沙漏","ja":"クルミ材の砂時計","ko":"호두나무 모래시계","es":"Reloj de arena de nogal","pt":"Ampulheta de nogueira","fr":"Sablier en noyer","de":"Sanduhr aus Nussbaum","it":"Clessidra in noce","ru":"Песочные часы из ореха","tr":"Ceviz ağacından kum saati","ar":"ساعة رملية من خشب الجوز","hi":"अखरोट की लकड़ी की रेत घड़ी","bn":"আখরোট কাঠের বালিঘড়ি","id":"Jam Pasir Kayu Walnut","vi":"Đồng hồ cát gỗ óc chó","th":"นาฬิกาทรายไม้วอลนัต"};
       const match = tag => {
         if (!tag || typeof tag !== 'string') return '';
         const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -69,14 +60,14 @@
     <p id="srStageDesc" class="sr-only" data-text="stageAria">Hourglass interactive borosilicate sandglass. Drag vertically or double-tap to flip 180 degrees.</p>
     <header id="chrome">
       <div class="brand-cluster">
-        <strong id="appTitle" data-text="title">Hourglass</strong>
+        <strong id="appTitle" data-text="title">Walnut Hourglass</strong>
         <script>
           (() => {
             const t = document.documentElement.dataset.bootTitle;
             if (t) document.getElementById('appTitle').textContent = t;
           })();
         </script>
-        <span class="meta-line" dir="ltr"><small id="version">v001</small>&nbsp;<small class="byline">by TaiOne</small></span>
+        <span class="meta-line" dir="ltr"><small id="version">v002</small>&nbsp;<small class="byline">by TaiOne</small></span>
       </div>
       <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
@@ -88,7 +79,7 @@
     <form method="dialog" class="dialog-head">
       <div class="dialog-title-wrap">
         <h2 id="guide" data-text="help">Help</h2>
-        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v001</span> by TaiOne</span>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v002</span> by TaiOne</span>
       </div>
       <button id="close" aria-label="Close">×</button>
     </form>

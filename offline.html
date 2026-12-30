@@ -7,21 +7,12 @@
   <meta name="theme-color" content="#c8c2b8">
   <meta name="description" content="Hourglass — a tactile full-screen borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand and gentle acoustics.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hourglass">
+  <meta property="og:title" content="Walnut Hourglass">
   <meta property="og:description" content="Hourglass — a tactile full-screen borosilicate glass, black walnut, and brass sandglass with volume-conserving quartz sand and gentle acoustics.">
-  <title>Hourglass</title>
+  <title>Walnut Hourglass</title>
   <script>
     (() => {
-      const titles = {
-        en: 'Hourglass', 'zh-TW': '\u6c99\u6f0f', 'zh-CN': '\u6c99\u6f0f',
-        ja: '\u7802\u6642\u8a08', ko: '\ubaa8\ub798\uc2dc\uacc4',
-        es: 'Reloj de arena', pt: 'Ampulheta', fr: 'Sablier',
-        de: 'Sanduhr', it: 'Clessidra', ru: '\u041f\u0435\u0441\u043e\u0447\u043d\u044b\u0435 \u0447\u0430\u0441\u044b',
-        tr: 'Kum Saati', ar: '\u0633\u0627\u0639\u0629 \u0631\u0645\u0644\u064a\u0629',
-        hi: '\u0930\u0947\u0924\u0918\u0921\u093c\u0940',
-        bn: '\u09ac\u09be\u09b2\u09bf\u0998\u09a1\u09bc\u09bf',
-        id: 'Jam Pasir', vi: '\u0110\u1ed3ng h\u1ed3 c\u00e1t', th: '\u0e19\u0e32\u0e2c\u0e34\u0e01\u0e32\u0e17\u0e23\u0e32\u0e22'
-      };
+      const titles = {"en":"Walnut Hourglass","zh-TW":"胡桃木沙漏","zh-CN":"胡桃木沙漏","ja":"クルミ材の砂時計","ko":"호두나무 모래시계","es":"Reloj de arena de nogal","pt":"Ampulheta de nogueira","fr":"Sablier en noyer","de":"Sanduhr aus Nussbaum","it":"Clessidra in noce","ru":"Песочные часы из ореха","tr":"Ceviz ağacından kum saati","ar":"ساعة رملية من خشب الجوز","hi":"अखरोट की लकड़ी की रेत घड़ी","bn":"আখরোট কাঠের বালিঘড়ি","id":"Jam Pasir Kayu Walnut","vi":"Đồng hồ cát gỗ óc chó","th":"นาฬิกาทรายไม้วอลนัต"};
       const match = tag => {
         if (!tag || typeof tag !== 'string') return '';
         const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -557,14 +548,14 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <p id="srStageDesc" class="sr-only" data-text="stageAria">Hourglass interactive borosilicate sandglass. Drag vertically or double-tap to flip 180 degrees.</p>
     <header id="chrome">
       <div class="brand-cluster">
-        <strong id="appTitle" data-text="title">Hourglass</strong>
+        <strong id="appTitle" data-text="title">Walnut Hourglass</strong>
         <script>
           (() => {
             const t = document.documentElement.dataset.bootTitle;
             if (t) document.getElementById('appTitle').textContent = t;
           })();
         </script>
-        <span class="meta-line" dir="ltr"><small id="version">v001</small>&nbsp;<small class="byline">by TaiOne</small></span>
+        <span class="meta-line" dir="ltr"><small id="version">v002</small>&nbsp;<small class="byline">by TaiOne</small></span>
       </div>
       <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
@@ -576,7 +567,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     <form method="dialog" class="dialog-head">
       <div class="dialog-title-wrap">
         <h2 id="guide" data-text="help">Help</h2>
-        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v001</span> by TaiOne</span>
+        <span class="dialog-meta" dir="ltr"><span id="dialogVersion">v002</span> by TaiOne</span>
       </div>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -663,7 +654,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -704,7 +695,7 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "title": "Hourglass",
+    "title": "Walnut Hourglass",
     "stageAria": "Hourglass interactive borosilicate sandglass. Drag vertically or double-tap to flip 180 degrees.",
     "durationTitle": "Sand duration",
     "dur1": "1 min",
@@ -763,7 +754,7 @@ const messages = {
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
     "updateFailed": "更新失敗，請確認連線後再試。",
-    "title": "沙漏",
+    "title": "胡桃木沙漏",
     "stageAria": "沙漏互動吹製玻璃舞台。上下滑動拖曳或雙擊沙漏即可 180 度平順翻轉。",
     "durationTitle": "流沙時長",
     "dur1": "1 分鐘",
@@ -822,7 +813,7 @@ const messages = {
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
     "updateFailed": "更新失败，请检查网络后重试。",
-    "title": "沙漏",
+    "title": "胡桃木沙漏",
     "stageAria": "沙漏互动吹制玻璃舞台。上下滑动拖拽或双击沙漏即可 180 度平顺翻转。",
     "durationTitle": "流沙时长",
     "dur1": "1 分钟",
@@ -881,7 +872,7 @@ const messages = {
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
     "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
-    "title": "砂時計",
+    "title": "クルミ材の砂時計",
     "stageAria": "吹きガラスの砂時計。上下にドラッグするかダブルタップすると180度反転します。",
     "durationTitle": "砂が落ちる時間",
     "dur1": "1分",
@@ -940,7 +931,7 @@ const messages = {
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
     "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
-    "title": "모래시계",
+    "title": "호두나무 모래시계",
     "stageAria": "유리 모래시계 인터랙티브 화면. 위아래로 드래그하거나 두 번 탭하여 180도 뒤집으세요.",
     "durationTitle": "모래 흐름 시간",
     "dur1": "1분",
@@ -999,7 +990,7 @@ const messages = {
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
     "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
-    "title": "Reloj de arena",
+    "title": "Reloj de arena de nogal",
     "stageAria": "Reloj de arena interactivo en vidrio soplado. Arrastra verticalmente o toca dos veces para girarlo 180 grados.",
     "durationTitle": "Duración de la arena",
     "dur1": "1 min",
@@ -1058,7 +1049,7 @@ const messages = {
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
     "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
-    "title": "Ampulheta",
+    "title": "Ampulheta de nogueira",
     "stageAria": "Ampulheta interativa de vidro soprado. Arraste na vertical ou toque duas vezes para virar 180 graus.",
     "durationTitle": "Duração da areia",
     "dur1": "1 min",
@@ -1117,7 +1108,7 @@ const messages = {
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
     "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
-    "title": "Sablier",
+    "title": "Sablier en noyer",
     "stageAria": "Sablier interactif en verre soufflé. Glissez verticalement ou touchez deux fois pour le retourner à 180 degrés.",
     "durationTitle": "Durée d’écoulement",
     "dur1": "1 min",
@@ -1176,7 +1167,7 @@ const messages = {
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
     "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
-    "title": "Sanduhr",
+    "title": "Sanduhr aus Nussbaum",
     "stageAria": "Interaktive Sanduhr aus Borosilikatglas. Vertikal ziehen oder doppeltippen, um sie um 180 Grad zu wenden.",
     "durationTitle": "Durchlaufzeit",
     "dur1": "1 Min.",
@@ -1235,7 +1226,7 @@ const messages = {
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
     "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
-    "title": "Clessidra",
+    "title": "Clessidra in noce",
     "stageAria": "Clessidra interattiva in vetro soffiato. Trascina in verticale o tocca due volte per capovolgerla di 180 gradi.",
     "durationTitle": "Durata della sabbia",
     "dur1": "1 min",
@@ -1294,7 +1285,7 @@ const messages = {
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
     "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
-    "title": "Песочные часы",
+    "title": "Песочные часы из ореха",
     "stageAria": "Интерактивные песочные часы из выдувного стекла. Потяните вертикально или дважды коснитесь для переворота на 180 градусов.",
     "durationTitle": "Время песка",
     "dur1": "1 мин",
@@ -1353,7 +1344,7 @@ const messages = {
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
     "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
-    "title": "Kum Saati",
+    "title": "Ceviz ağacından kum saati",
     "stageAria": "Üfleme camdan etkileşimli kum saati. 180 derece çevirmek için dikey sürükleyin veya çift dokunun.",
     "durationTitle": "Akış süresi",
     "dur1": "1 dk",
@@ -1412,7 +1403,7 @@ const messages = {
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
     "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
-    "title": "ساعة رملية",
+    "title": "ساعة رملية من خشب الجوز",
     "stageAria": "ساعة رملية تفاعلية من الزجاج المنفوخ. اسحب عموديًا أو انقر مرتين لقلبها ١٨٠ درجة.",
     "durationTitle": "مدة انسياب الرمل",
     "dur1": "1 د",
@@ -1471,7 +1462,7 @@ const messages = {
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
     "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
-    "title": "रेतघड़ी",
+    "title": "अखरोट की लकड़ी की रेत घड़ी",
     "stageAria": "इंटरैक्टिव बोरोसिलिकेट काँच की रेतघड़ी। 180 डिग्री पलटने के लिए ऊपर-नीचे खींचें या दो बार टैप करें।",
     "durationTitle": "रेत की अवधि",
     "dur1": "1 मि॰",
@@ -1530,7 +1521,7 @@ const messages = {
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
     "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
-    "title": "বালিঘড়ি",
+    "title": "আখরোট কাঠের বালিঘড়ি",
     "stageAria": "ইন্টারঅ্যাক্টিভ কাচের বালিঘড়ি। ১৮০ ডিগ্রি উল্টাতে উপরে-নিচে টানুন বা দুইবার ট্যাপ করুন।",
     "durationTitle": "বালি ঝরার সময়",
     "dur1": "১ মি.",
@@ -1589,7 +1580,7 @@ const messages = {
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
     "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
-    "title": "Jam Pasir",
+    "title": "Jam Pasir Kayu Walnut",
     "stageAria": "Jam pasir kaca tiup interaktif. Geser vertikal atau ketuk dua kali untuk membalik 180 derajat.",
     "durationTitle": "Durasi pasir",
     "dur1": "1 mnt",
@@ -1648,7 +1639,7 @@ const messages = {
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
     "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
-    "title": "Đồng hồ cát",
+    "title": "Đồng hồ cát gỗ óc chó",
     "stageAria": "Đồng hồ cát thủy tinh thổi tương tác. Kéo dọc hoặc chạm đúp để lật 180 độ.",
     "durationTitle": "Thời lượng cát chảy",
     "dur1": "1 phút",
@@ -1707,7 +1698,7 @@ const messages = {
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
     "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
-    "title": "นาฬิกาทราย",
+    "title": "นาฬิกาทรายไม้วอลนัต",
     "stageAria": "นาฬิกาทรายแก้วเป่าแบบโต้ตอบ ลากขึ้นลงหรือแตะสองครั้งเพื่อพลิก 180 องศา",
     "durationTitle": "ระยะเวลาทรายไหล",
     "dur1": "1 นาที",

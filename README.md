@@ -1,4 +1,4 @@
-# Hourglass (`hourglass`)
+# Walnut Hourglass (`hourglass`)
 
 A tactile, full-screen blown borosilicate glass, American black walnut, and polished brass desk hourglass for phones, tablets, and desktop browsers. Built around a pure physical-object experience—zero digital countdown numbers, sliders, or buttons cluttering the stage.
 
