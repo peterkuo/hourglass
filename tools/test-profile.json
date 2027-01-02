@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v003",
+  "checkedVersion": "v004",
   "sources": [
     {
       "id": "devices",
@@ -51,11 +51,23 @@
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [430, 932]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "單指上下滑動或雙擊沙漏即可平順 3D 翻轉 180° 且不裁切上下胡桃木底座與翻轉軌跡",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製；WakeLock 受限時以非阻塞 Toast 誠實提示",
           "reason": "手機直向擺放桌面計時與把玩主力情境"
@@ -70,11 +82,23 @@
           "hardware": [],
           "orientation": "landscape",
           "css": {
-            "min": [740, 360],
-            "sample": [844, 390],
-            "max": [1366, 1024]
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "橫向旋轉後鏡頭距離與沙漏完整適配且上下拖曳／雙擊翻轉正常",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
           "reason": "手機與平板橫放書桌伴讀專注情境"
@@ -90,11 +114,23 @@
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [640, 480],
-            "sample": [1280, 800],
-            "max": [1920, 1080]
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "滑鼠上下拖曳、雙擊或鍵盤 F／空白鍵／M 皆可完整操作翻轉與細沙磬音",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 擬真繪製",
           "reason": "桌面瀏覽器專注計時與解壓擺飾主力情境"
@@ -120,11 +156,23 @@
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [430, 932]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "輕點空白背景可喚回或隱藏頂列，5 段時長膠囊與所有控制鈕熱區均 ≥ 44×44px 無遮擋",
           "fallback": "不支援原生全螢幕 API 時自動隱藏全螢幕按鈕並維持 100dvh 滿版",
           "reason": "行動端頂列喚醒與互斥時長控制項可達性驗收（R243/R244）"
@@ -140,11 +188,23 @@
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [640, 480],
-            "sample": [1280, 800],
-            "max": [1920, 1080]
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "滑鼠移近頂緣、點擊空白處或按 Tab／?／Esc 均可喚回頂列並切換時長與語系",
           "fallback": "剪貼簿受限（如 file://）時自動回退 execCommand 複製並顯示 Toast",
           "reason": "桌面端鍵鼠無障礙喚醒與設定驗收"
